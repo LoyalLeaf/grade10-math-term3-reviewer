@@ -1,0 +1,584 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=15mm,bottom=15mm,left=15mm,right=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+% Botanical Olive Green + Soft Lime-Sage + Warm Amber
+\definecolor{olivePrimary}{RGB}{77,124,15}
+\definecolor{oliveDark}{RGB}{54,83,20}
+\definecolor{limeTint}{RGB}{236,252,203}
+\definecolor{amberNote}{RGB}{180,83,9}
+\definecolor{amberTint}{RGB}{254,243,199}
+\definecolor{slateInk}{RGB}{31,41,55}
+\definecolor{mutedGray}{RGB}{100,116,139}
+\definecolor{tableHead}{RGB}{241,245,249}
+\definecolor{gridLine}{RGB}{148,163,184}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=olivePrimary,
+  urlcolor=olivePrimary,
+  pdftitle={Grade 10 Mathematics Term 3 Reviewer}
+}
+
+\color{slateInk}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textcolor{mutedGray}{\textbf{GRADE 10 MATHEMATICS} $\bullet$ Term 3 Reviewer}}
+\rhead{\footnotesize\textcolor{mutedGray}{Measurement \& Geometry (MG) $\bullet$ LC 1--LC 18}}
+\cfoot{\footnotesize\textcolor{mutedGray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\partbanner}[2]{%
+  \clearpage
+  \noindent{\Large\bfseries\color{olivePrimary}#1}\par\vspace{1pt}
+  \noindent\colorbox{limeTint}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \footnotesize\textbf{\color{oliveDark}Learning Competency:} #2%
+    }%
+  }\vspace{4pt}%
+}
+
+\newcommand{\subsec}[1]{%
+  \vspace{4pt}\noindent{\normalsize\bfseries\color{oliveDark}#1}\par\vspace{1pt}%
+}
+
+\newcommand{\qline}[1]{%
+  \noindent{\small\bfseries\itshape\color{slateInk}#1}\par\vspace{0.5pt}%
+}
+
+\newcommand{\adef}[1]{%
+  \noindent\hangindent=1.1em\hangafter=1\small$\rightarrow$ #1\par%
+}
+
+\newcommand{\rembox}[1]{%
+  \vspace{2.5pt}\noindent\fcolorbox{amberNote}{amberTint}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \footnotesize\textbf{\color{amberNote}Remember:} #1%
+    }%
+  }\vspace{2.5pt}%
+}
+
+\newcommand{\exbox}[2]{%
+  \vspace{2.5pt}\noindent\fcolorbox{olivePrimary!60}{limeTint!45}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \footnotesize\textbf{\color{oliveDark}Example (#1):} #2%
+    }%
+  }\vspace{2.5pt}%
+}
+
+\newcommand{\prfbox}[2]{%
+  \vspace{2.5pt}\noindent\fcolorbox{gridLine}{tableHead!70}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \footnotesize\textbf{\color{oliveDark}Proof --- #1:} #2\hfill$\blacksquare$%
+    }%
+  }\vspace{2.5pt}%
+}
+
+\begin{document}
+
+% ============================================================
+% 1. HEADER BLOCK & 2. ORGANIZATION OF LESSONS
+% ============================================================
+\thispagestyle{empty}
+
+\begin{center}
+  {\huge\bfseries\color{olivePrimary} GRADE 10 MATHEMATICS REVIEWER}\\[2pt]
+  {\large\bfseries\color{slateInk} Term 3 $\bullet$ Measurement and Geometry (MG) $\bullet$ LC 1--LC 18}\\[2pt]
+  {\footnotesize\color{mutedGray} Source: DepEd SCP--STEM Curriculum (Grades 4--10, June 2026), pp.\ 84--88. Organizes concepts, theorems, diagrams, comparisons, practice test, and recall tips.}
+\end{center}
+
+\vspace{4pt}
+
+\noindent\setlength{\arrayrulewidth}{0.8pt}
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash\columncolor{limeTint}\bfseries\color{oliveDark}}p{1.65cm}|X|}
+  \hline
+  \multicolumn{2}{|c|}{\cellcolor{olivePrimary}\rule{0pt}{12pt}\textbf{\color{white}Organization Of Lessons}\rule[-4pt]{0pt}{0pt}} \\
+  \hline
+  Part A &
+  \textbf{1. Equation of a Circle and Its Graph} \hfill {\footnotesize\color{mutedGray}(LC 1--LC 5)} \newline
+  \hspace*{1em}a. Standard Form vs.\ General Form \quad b. Completing the Square \& Classification \newline
+  \hspace*{1em}c. Sketching Circles \quad d. Circle Through Three Points \\
+  \hline
+  Part B &
+  \textbf{1. Systems of Lines, Circles, and Parabolas} \hfill {\footnotesize\color{mutedGray}(LC 6--LC 8)} \newline
+  \hspace*{1em}a. Substitution \& Elimination \quad b. Discriminant $\Delta$ \& Intersection Cases \quad c. Real-Life Models \\
+  \hline
+  Part C &
+  \textbf{1. Arcs, Angles, Chords, Secants \& Tangents} \hfill {\footnotesize\color{mutedGray}(LC 9--LC 12)} \newline
+  \hspace*{1em}a. Arc Length \quad b. Angle--Arc Theorems \quad c. Segment Length Theorems \quad d. Formal Proof \\
+  \hline
+  Part D &
+  \textbf{1. Sectors and Segments of a Circle} \hfill {\footnotesize\color{mutedGray}(LC 13--LC 14)} \newline
+  \hspace*{1em}a. Sector vs.\ Segment \quad b. Degree \& Radian Formulas \quad c. Area Problems \\
+  \hline
+  Part E &
+  \textbf{1. Oblique Triangles, Bearings \& Transformations} \hfill {\footnotesize\color{mutedGray}(LC 15--LC 18)} \newline
+  \hspace*{1em}a. Law of Sines \& SSA Ambiguous Case \quad b. Law of Cosines \quad c. Bearings \quad d. Coordinate Rules \\
+  \hline
+  Review &
+  \textbf{1. Master Review Comparisons} \quad \textbf{2. Practice Test (15 MCQs) \& Answer Key} \quad \textbf{3. Last-Minute Tips} \\
+  \hline
+\end{tabularx}
+
+\vspace{8pt}
+\begin{center}
+{\small\bfseries\color{oliveDark} Master Term Tree: Grade 10 Math --- Term 3 (MG)}
+\vspace{3pt}
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  root/.style={rectangle, rounded corners=4pt, draw=olivePrimary, fill=olivePrimary, text=white, font=\footnotesize\bfseries, align=center, inner sep=4.5pt, minimum width=5.6cm},
+  branch/.style={rectangle, rounded corners=3pt, draw=olivePrimary, line width=0.65pt, fill=limeTint, text=oliveDark, font=\scriptsize\bfseries, align=center, inner sep=3pt, minimum width=3.1cm, minimum height=0.82cm},
+  leaf/.style={rectangle, rounded corners=2pt, draw=gridLine, fill=white, text=slateInk, font=\scriptsize, align=center, inner sep=2.2pt, minimum width=3.1cm},
+  conn/.style={-{Stealth[length=3.5pt]}, draw=olivePrimary!80, line width=0.65pt}
+]
+  \node[root] (mg) at (0, 0) {Grade 10 Math --- Term 3\\Measurement and Geometry (MG)};
+  \node[branch] (b1) at (-5.4, -1.45) {Part A: Circles\\(CS 1)};
+  \node[branch] (b2) at (-1.8, -1.45) {Part B: Systems\\(CS 2)};
+  \node[branch] (b3) at ( 1.8, -1.45) {Part C: Theorems\\(CS 3--4)};
+  \node[branch] (b4) at ( 5.4, -1.45) {Parts D--E: Area\\\& Triangles (CS 5--6)};
+  \node[leaf] (l1) at (-5.4, -2.45) {LC 1--5\\$(x-h)^2+(y-k)^2=r^2$};
+  \node[leaf] (l2) at (-1.8, -2.45) {LC 6--8\\$\Delta = b^2 - 4ac$};
+  \node[leaf] (l3) at ( 1.8, -2.45) {LC 9--12\\Angles, Lengths, Proof};
+  \node[leaf] (l4) at ( 5.4, -2.45) {LC 13--16\\Sector, LoS, LoC};
+  \node[branch, fill=amberTint, draw=amberNote, text=amberNote] (b5) at (-1.8, -3.65) {LC 17: Bearings\\True \& Quadrant};
+  \node[branch, fill=amberTint, draw=amberNote, text=amberNote] (b6) at ( 1.8, -3.65) {LC 18: Rigid\\Transformations};
+
+  \draw[conn] (mg.south) -- ++(0,-0.32) -| (b1.north);
+  \draw[conn] (mg.south) -- ++(0,-0.32) -| (b2.north);
+  \draw[conn] (mg.south) -- ++(0,-0.32) -| (b3.north);
+  \draw[conn] (mg.south) -- ++(0,-0.32) -| (b4.north);
+  \draw[conn] (b1.south) -- (l1.north);
+  \draw[conn] (b2.south) -- (l2.north);
+  \draw[conn] (b3.south) -- (l3.north);
+  \draw[conn] (b4.south) -- (l4.north);
+  \draw[conn, draw=amberNote!80] (l4.south) -- ++(0,-0.28) -| (b5.north);
+  \draw[conn, draw=amberNote!80] (l4.south) -- ++(0,-0.28) -| (b6.north);
+
+  \node[rectangle, rounded corners=3pt, draw=slateInk!40, fill=tableHead, font=\scriptsize, align=center, text width=14cm, inner sep=3.5pt] at (0,-4.85) {%
+    \textbf{4 Performance Standards (p.\ 85):} (1) Solve oblique triangles via LoS \& LoC $\bullet$ (2) Apply circle angle, arc, chord, secant \& tangent properties $\bullet$ (3) Define \& find sector/segment areas $\bullet$ (4) Describe translations, reflections \& rotations.%
+  };
+\end{tikzpicture}
+\end{center}
+
+\vspace{4pt}
+\noindent\footnotesize
+\begin{tabularx}{\linewidth}{@{}lX|lX@{}}
+  \toprule
+  \textbf{DepEd Term (p.\ 88)} & \textbf{Meaning} & \textbf{DepEd Term (p.\ 88)} & \textbf{Meaning} \\
+  \midrule
+  Standard & Target proficiency level & Content Domain & Strand (MG for Term 3) \\
+  Key Stage & KS1 K--3, KS2 4--6, \textbf{KS3 7--10}, KS4 11--12 & Content Standard & Essential knowledge \\
+  Key Stage Standard & End-of-stage competencies & Learning Competency & Observable skill (LC 1--18) \\
+  Grade Level Standard & Grade-specific competencies & Performance Standard & Real-life application \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+% ============================================================
+% PART A: EQUATION OF A CIRCLE AND ITS GRAPH
+% ============================================================
+\partbanner{PART A --- EQUATION OF A CIRCLE AND ITS GRAPH (LC 1--LC 5)}{%
+Determine equation from $(h,k)$ \& $r$; convert standard $\leftrightarrow$ general form; find center/radius; sketch graph; find circle from 3 points.}
+
+\begin{minipage}[t]{0.62\linewidth}
+\subsec{A. Standard Form vs.\ General Form}
+\qline{What is a circle in the Cartesian plane?}
+\adef{Set of all points $(x,y)$ equidistant from fixed center $(h,k)$ by radius $r > 0$.}
+\[
+  \text{Standard: } (x - h)^2 + (y - k)^2 = r^2 \qquad \text{General: } x^2 + y^2 + Dx + Ey + F = 0
+\]
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  \textbf{Parameter} & \textbf{Formula from General Form} \\
+  \midrule
+  Center $(h,k)$ & $h = -\dfrac{D}{2},\quad k = -\dfrac{E}{2}$ \\
+  Radius $r$ & $r = \sqrt{\dfrac{D^2 + E^2}{4} - F}$ \\
+  Graph Type & $r^2 > 0$: real circle $\bullet$ $r^2 = 0$: point $\bullet$ $r^2 < 0$: no graph \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.76]
+  \draw[-{Stealth[length=3.5pt]}, gray!75] (-0.6,0) -- (4.3,0) node[right, font=\tiny] {$x$};
+  \draw[-{Stealth[length=3.5pt]}, gray!75] (0,-0.6) -- (0,3.9) node[above, font=\tiny] {$y$};
+  \draw[gray!20, very thin] (-0.4,-0.4) grid (3.9,3.6);
+  \coordinate (C) at (1.9,1.9);
+  \coordinate (P) at (3.1,3.1);
+  \fill[limeTint!60] (C) circle (1.7);
+  \draw[olivePrimary, thick] (C) circle (1.7);
+  \draw[dashed, amberNote, thick] (C) -- (3.1,1.9) node[midway, below, font=\tiny] {$x-h$};
+  \draw[dashed, amberNote, thick] (3.1,1.9) -- (P) node[midway, right, font=\tiny] {$y-k$};
+  \draw[oliveDark, thick] (C) -- (P) node[midway, above left, font=\tiny\bfseries] {$r$};
+  \fill[oliveDark] (C) circle (1.8pt) node[below left, font=\tiny\bfseries] {$(h,k)$};
+  \fill[amberNote] (P) circle (1.8pt) node[above right, font=\tiny\bfseries] {$(x,y)$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsec{B. Completing the Square Flow (LC 2--LC 3)}
+\adef{\textbf{Flow:} Group $x$ \& $y$ $\rightarrow$ Move $F$ to RHS $\rightarrow$ Add $\left(\tfrac{D}{2}\right)^2, \left(\tfrac{E}{2}\right)^2$ to both sides $\rightarrow$ Factor $\rightarrow$ Read $(h,k)$ and $r$.}
+
+\exbox{LC 2--3, Mayon Safety Ring}{$x^2+y^2-6x+8y-11=0 \rightarrow (x^2-6x+9)+(y^2+8y+16)=11+9+16 \rightarrow (x-3)^2+(y+4)^2=36$. Center: \textbf{$(3,-4)$}, Radius: \textbf{$r=6\text{ km}$}.}
+
+\subsec{C. Sketching a Circle (LC 4) \& Circle Through Three Points (LC 5)}
+\adef{\textbf{Sketch:} Plot $(h,k)$ $\rightarrow$ plot $(h\pm r,k)$ and $(h,k\pm r)$ $\rightarrow$ draw smooth symmetric curve.}
+\adef{\textbf{3 Points:} Substitute $(x_i,y_i)$ into $x^2+y^2+Dx+Ey+F=0$ $\rightarrow$ solve $3\times 3$ linear system for $D,E,F$ (or intersect two perpendicular bisectors).}
+
+\exbox{LC 5, Three Points}{$A(0,0), B(4,0), C(0,6)$: $F=0$; $16+4D=0\Rightarrow D=-4$; $36+6E=0\Rightarrow E=-6$. Result: \textbf{$x^2+y^2-4x-6y=0$} (center $(2,3)$, $r=\sqrt{13}$).}
+
+\rembox{Watch signs: $(x+4)^2$ gives $h=-4$, not $+4$. Always check $r^2$ before claiming a circle exists.}
+
+% ============================================================
+% PART B: SYSTEMS OF LINES, CIRCLES & PARABOLAS
+% ============================================================
+\partbanner{PART B --- SYSTEMS OF LINES, CIRCLES \& PARABOLAS (LC 6--LC 8)}{%
+Solve systems of lines, parabolas, and circles graphically \& algebraically; classify intersections; model real-life problems.}
+
+\subsec{A. Algebraic Solution Flow (LC 6)}
+\adef{\textbf{Substitution (Line--Circle / Line--Parabola):} Isolate $y$ (or $x$) $\rightarrow$ substitute into quadratic $\rightarrow$ solve quadratic $\rightarrow$ back-substitute for $(x,y)$ pairs.}
+\adef{\textbf{Elimination (Circle--Circle / Circle--Parabola):} Subtract to cancel $x^2, y^2$ (radical axis) or replace $x^2$ directly using the parabola.}
+
+\subsec{B. Intersection Cases \& Discriminant $\Delta = b^2 - 4ac$ (LC 7)}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \begin{scope}[shift={(-5.8,0)}]
+    \draw[olivePrimary, thick, fill=limeTint!45] (0,0) circle (1.3);
+    \draw[amberNote, very thick] (-1.8,-0.55) -- (1.8,1.05);
+    \fill[slateInk] (-0.95,-0.18) circle (2.2pt);
+    \fill[slateInk] (1.1,0.74) circle (2.2pt);
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0,-1.75) {$\Delta > 0$: 2 Solutions (Secant)};
+  \end{scope}
+  \begin{scope}[shift={(0,0)}]
+    \draw[olivePrimary, thick, fill=limeTint!45] (0,0) circle (1.3);
+    \draw[amberNote, very thick] (-1.7,1.3) -- (1.7,1.3);
+    \fill[slateInk] (0,1.3) circle (2.2pt);
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0,-1.75) {$\Delta = 0$: 1 Solution (Tangent)};
+  \end{scope}
+  \begin{scope}[shift={(5.8,0)}]
+    \draw[olivePrimary, thick, fill=limeTint!45] (0,0) circle (1.3);
+    \draw[amberNote, very thick] (-1.7,1.65) -- (1.7,1.1);
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0,-1.75) {$\Delta < 0$: 0 Real Solutions};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lXc@{}}
+  \toprule
+  \textbf{System Type} & \textbf{Possible Real Intersections} & \textbf{Max Solutions} \\
+  \midrule
+  Line \& Circle / Line \& Parabola & Exterior ($0$), Tangent ($1$), Secant ($2$) & \textbf{2} \\
+  Circle \& Parabola & Disjoint ($0$), Tangent ($1$), Crossing ($2,3,4$) & \textbf{4} \\
+  Two Distinct Circles & Disjoint ($0$), Tangent ($1$), Intersecting ($2$) & \textbf{2} \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\exbox{LC 6 \& LC 8, Coastal Radar}{Radar $x^2+y^2=25$, boat $y=x+1 \rightarrow x^2+(x+1)^2=25 \rightarrow x^2+x-12=0 \rightarrow (x+4)(x-3)=0$. Intersections: \textbf{$(-4,-3)$} and \textbf{$(3,4)$} ($\Delta=49>0$).}
+
+\rembox{In biquadratic Circle--Parabola systems, discard negative values of $x^2$ (no real roots). Verify domain limits in word problems.}
+
+% ============================================================
+% PART C: CIRCLE THEOREMS
+% ============================================================
+\partbanner{PART C --- ARCS, ANGLES, CHORDS, SECANTS \& TANGENTS (LC 9--LC 12)}{%
+Establish properties and solve problems involving central/inscribed angles, arc lengths, chords, secants, tangents, and proofs.}
+
+\subsec{A. Arc Length (LC 10c)}
+\adef{Linear distance along a circle's edge: $\quad s = \dfrac{\theta}{360^\circ}\cdot 2\pi r \;\text{(degrees)} \quad\text{or}\quad s = r\theta \;\text{(radians)}$; \quad $180^\circ = \pi\text{ rad}$.}
+
+\subsec{B. Angle--Arc Theorem Table (LC 9 \& LC 10a--g)}
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lXc@{}}
+  \toprule
+  \textbf{Configuration} & \textbf{Rule} & \textbf{Formula} \\
+  \midrule
+  Central Angle & Equals intercepted arc & $m\angle = m\widehat{AB}$ \\
+  Inscribed Angle & Half intercepted arc & $m\angle = \frac{1}{2}m\widehat{AB}$ \\
+  Angle in Semicircle & Intercepts $180^\circ$ arc & $m\angle = 90^\circ$ \\
+  Two Chords (Inside) & Half \textbf{sum} of intercepted arcs & $m\angle = \frac{1}{2}(m\widehat{AB}+m\widehat{CD})$ \\
+  Two Secants / Tangents / Secant--Tangent (Outside) & Half \textbf{difference} (far $-$ near) & $m\angle = \frac{1}{2}(\text{far}-\text{near})$ \\
+  Chord \& Tangent (On Circle) & Half intercepted arc & $m\angle = \frac{1}{2}m\widehat{AB}$ \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{center}
+\begin{tikzpicture}[scale=0.64]
+  \begin{scope}[shift={(-6.4,0)}]
+    \draw[olivePrimary, thick] (0,0) circle (1.25);
+    \coordinate (A) at (220:1.25); \coordinate (B) at (320:1.25); \coordinate (C) at (100:1.25);
+    \draw[amberNote, very thick] (A) arc (220:320:1.25);
+    \draw[oliveDark, thick] (A)--(0,0)--(B); \draw[slateInk, thick] (A)--(C)--(B);
+    \node[font=\tiny\bfseries, color=oliveDark] at (0,-0.4) {$2\alpha$};
+    \node[font=\tiny\bfseries] at (-0.1,0.68) {$\alpha$};
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0,-1.68) {Central / Inscribed};
+  \end{scope}
+  \begin{scope}[shift={(-2.1,0)}]
+    \draw[olivePrimary, thick] (0,0) circle (1.25);
+    \draw[slateInk, thick] (145:1.25)--(335:1.25); \draw[slateInk, thick] (215:1.25)--(25:1.25);
+    \node[font=\tiny] at (-0.6,0) {$a$}; \node[font=\tiny] at (0.6,0) {$b$};
+    \node[font=\tiny] at (0,0.42) {$c$}; \node[font=\tiny] at (0,-0.42) {$d$};
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0,-1.68) {Chords: $ab=cd$};
+  \end{scope}
+  \begin{scope}[shift={(2.2,0)}]
+    \draw[olivePrimary, thick] (0,0) circle (1.25);
+    \coordinate (P) at (2.3,0);
+    \draw[slateInk, thick] (P)--(145:1.25); \draw[slateInk, thick] (P)--(215:1.25);
+    \fill (P) circle (1.8pt) node[right, font=\tiny] {$P$};
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0.2,-1.68) {Secants: $PA\cdot PB$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \draw[olivePrimary, thick] (0,0) circle (1.25);
+    \coordinate (P) at (2.25,0);
+    \draw[slateInk, thick] (P)--(56:1.25); \draw[slateInk, thick] (P)--(-56:1.25);
+    \fill (P) circle (1.8pt) node[right, font=\tiny] {$P$};
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0.2,-1.68) {Tangents: $PA=PB$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+\subsec{C. Power of a Point --- Segment Lengths (LC 11a--c)}
+\adef{\textbf{Chords:} $a\cdot b = c\cdot d$ \quad|\quad \textbf{2 Secants:} $PA\cdot PB = PC\cdot PD$ (whole $\times$ external) \quad|\quad \textbf{Secant--Tangent:} $PT^2 = PA\cdot PB$ \quad|\quad \textbf{2 Tangents:} $PA = PB$.}
+
+\exbox{LC 10--11, Circular Plaza}{Secant $PB=6$, $BA=10$ (so whole $PA=16$), $PD=8 \implies 16(6)=(8+DC)(8) \Rightarrow DC=\mathbf{4\text{ m}}$. Arcs $118^\circ, 46^\circ \implies m\angle P = \frac{1}{2}(118^\circ-46^\circ) = \mathbf{36^\circ}$.}
+
+\subsec{D. Formal Proof --- Inscribed Angle Theorem (LC 12)}
+\prfbox{Case 1 ($O$ on side $BC$)}{Draw radius $\overline{OA}$. $OA=OB$ (radii) $\Rightarrow$ $\triangle OAB$ isosceles $\Rightarrow$ $m\angle OBA = m\angle OAB$. By Exterior Angle Theorem, $m\angle AOC = m\angle OBA + m\angle OAB = 2\,m\angle ABC$. Since $m\angle AOC = m\widehat{AC}$, $m\angle ABC = \frac{1}{2}m\widehat{AC}$.}
+
+% ============================================================
+% PART D: SECTORS AND SEGMENTS OF A CIRCLE
+% ============================================================
+\partbanner{PART D --- SECTORS AND SEGMENTS OF A CIRCLE (LC 13--LC 14)}{%
+Define sectors and segments of a circle and solve problems involving their areas.}
+
+\begin{minipage}[t]{0.62\linewidth}
+\subsec{A. Sector vs.\ Segment}
+\adef{\textbf{Sector:} ``Pie-slice'' bounded by \textbf{two radii} and an arc.}
+\adef{\textbf{Segment:} Region bounded by a \textbf{chord} and an arc (sector minus $\triangle$).}
+
+\subsec{B. Area Formulas}
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+  \toprule
+  \textbf{Region} & \textbf{Degrees ($\theta^\circ$)} & \textbf{Radians ($\theta$)} \\
+  \midrule
+  Sector & $\dfrac{\theta}{360^\circ}\pi r^2$ & $\dfrac{1}{2}r^2\theta$ \\
+  Triangle & $\dfrac{1}{2}r^2\sin\theta$ & $\dfrac{1}{2}r^2\sin\theta$ \\
+  Minor Segment & $A_{\text{sector}} - A_{\triangle}$ & $\dfrac{1}{2}r^2(\theta - \sin\theta)$ \\
+  Major Segment & $\pi r^2 - A_{\text{minor seg.}}$ & $\pi r^2 - A_{\text{minor seg.}}$ \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.76]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (25:1.95);
+  \coordinate (B) at (115:1.95);
+  \draw[gray!40, thick] (O) circle (1.95);
+  \fill[limeTint] (O)--(A)--(B)--cycle;
+  \fill[amberTint] (A) arc (25:115:1.95)--cycle;
+  \draw[olivePrimary, thick] (O)--(A) arc (25:115:1.95)--cycle;
+  \draw[amberNote, very thick] (A)--(B);
+  \draw[oliveDark, thick] (25:0.45) arc (25:115:0.45);
+  \node[font=\tiny\bfseries, color=oliveDark] at (70:0.72) {$\theta$};
+  \node[font=\tiny\bfseries, color=oliveDark] at (70:1.2) {$A_{\triangle}$};
+  \node[font=\tiny\bfseries, color=amberNote] at (70:1.68) {Seg.};
+  \fill (O) circle (1.8pt) node[below, font=\tiny] {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\exbox{LC 13--14, Capiz Window}{$r=12\text{ in},\; \theta=90^\circ \Rightarrow A_{\text{sector}} = \frac{90}{360}\pi(144) = 36\pi \approx 113.10\text{ in}^2$. $A_{\triangle} = \frac{1}{2}(144)\sin 90^\circ = 72\text{ in}^2$. Minor segment $= 36\pi - 72 \approx \mathbf{41.10\text{ in}^2}$.}
+
+\rembox{Match calculator mode (\textbf{DEG} vs.\ \textbf{RAD}) when evaluating $\sin\theta$.}
+
+% ============================================================
+% PART E: OBLIQUE TRIANGLES, BEARINGS & TRANSFORMATIONS
+% ============================================================
+\partbanner{PART E --- OBLIQUE TRIANGLES, BEARINGS \& TRANSFORMATIONS (LC 15--LC 18)}{%
+Apply Laws of Sines (incl.\ SSA) and Cosines; describe points via bearings; apply coordinate transformation rules.}
+
+\subsec{A. Laws of Sines \& Cosines (LC 15--LC 16)}
+\adef{\textbf{Law of Sines (AAS, ASA, SSA):} $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$ \quad|\quad \textbf{Law of Cosines (SAS, SSS):} $c^2 = a^2 + b^2 - 2ab\cos C$.}
+
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lXc@{}}
+  \toprule
+  \textbf{SSA Condition (Acute $\angle A$, $h = b\sin A$)} & \textbf{Meaning} & \textbf{\# Triangles} \\
+  \midrule
+  $a < h$ & Too short to reach base & \textbf{0} \\
+  $a = h$ & Exact right triangle ($\angle B=90^\circ$) & \textbf{1} \\
+  $h < a < b$ & Swings across base twice ($B_1,\; 180^\circ-B_1$) & \textbf{2 (Ambiguous)} \\
+  $a \ge b$ & One forward intersection & \textbf{1} \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+{\footnotesize\color{mutedGray}\emph{Obtuse/right $\angle A$:} $a \le b \Rightarrow 0$ triangles; $a > b \Rightarrow 1$ triangle.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.64]
+  \begin{scope}[shift={(-4.8,0)}]
+    \coordinate (A) at (0,0); \coordinate (C) at (1.45,1.95);
+    \draw[slateInk, thick] (A)--(4.0,0);
+    \draw[olivePrimary, very thick] (A)--(C) node[midway, left, font=\tiny] {$b$};
+    \draw[dashed, mutedGray] (C)--(1.45,0) node[midway, right, font=\tiny] {$h$};
+    \draw[amberNote, very thick] (C)--(0.6,0) node[below, font=\tiny] {$B_2$};
+    \draw[amberNote, very thick] (C)--(2.3,0) node[below, font=\tiny] {$B_1$};
+    \fill (A) circle (1.7pt) node[below, font=\tiny] {$A$};
+    \fill (C) circle (1.7pt) node[above, font=\tiny] {$C$};
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (1.8,-0.82) {SSA Ambiguous ($h<a<b$)};
+  \end{scope}
+  \begin{scope}[shift={(4.3,0.85)}]
+    \draw[-{Stealth[length=3.5pt]}, gray!75] (-1.35,0)--(1.35,0) node[right, font=\tiny] {E ($090^\circ$)};
+    \draw[-{Stealth[length=3.5pt]}, gray!75] (0,-0.85)--(0,1.35) node[above, font=\tiny\bfseries] {N ($000^\circ$)};
+    \node[below, font=\tiny, color=gray] at (0,-0.85) {S ($180^\circ$)};
+    \node[left, font=\tiny, color=gray] at (-1.35,0) {W ($270^\circ$)};
+    \draw[olivePrimary, very thick, -{Stealth[length=3.5pt]}] (0,0)--(50:1.35) node[right, font=\tiny\bfseries] {$P$};
+    \draw[amberNote, thick, -{Stealth[length=3pt]}] (0,0.58) arc (90:50:0.58);
+    \node[font=\tiny\bfseries, color=amberNote] at (70:0.84) {$040^\circ$};
+    \node[font=\scriptsize\bfseries, color=oliveDark] at (0,-1.65) {Bearing $040^\circ =$ N $40^\circ$ E};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+\exbox{LC 15--16, Legazpi Boats}{Boat A: $18\text{ km}$ at $030^\circ$; Boat B: $24\text{ km}$ at $110^\circ$. Included angle $= 80^\circ \Rightarrow d=\sqrt{18^2+24^2-2(18)(24)\cos 80^\circ} \approx \mathbf{27.39\text{ km}}$.}
+
+\subsec{B. Bearings (LC 17) \& Rigid Transformations (LC 18)}
+\adef{\textbf{True Bearing:} 3-digit angle clockwise from North ($000^\circ$). \textbf{Quadrant Bearing:} From N/S toward E/W (e.g., $215^\circ =$ S $35^\circ$ W).}
+
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lclX@{}}
+  \toprule
+  \textbf{Transformation} & \textbf{Rule $(x,y)\mapsto$} & \textbf{Transformation} & \textbf{Rule $(x,y)\mapsto$} \\
+  \midrule
+  Translation $\langle h,k\rangle$ & $(x+h,\,y+k)$ & Rotation $90^\circ$ CCW & $(-y,\,x)$ \\
+  Reflect $x$-axis / $y$-axis & $(x,-y)$ / $(-x,y)$ & Rotation $180^\circ$ & $(-x,\,-y)$ \\
+  Reflect $y=x$ & $(y,\,x)$ & Rotation $270^\circ$ CCW ($90^\circ$ CW) & $(y,\,-x)$ \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\rembox{Translations, reflections, and rotations are \textbf{isometries} (preserve length, angle, area). Reflections reverse orientation.}
+
+% ============================================================
+% 4. MASTER REVIEW: IMPORTANT COMPARISONS
+% ============================================================
+\partbanner{MASTER REVIEW --- IMPORTANT COMPARISONS}{%
+High-yield synthesis tables consolidating Parts A--E for rapid exam recall.}
+
+\subsec{A. Quick Identification Guide (Given Clue $\rightarrow$ Best Method)}
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \toprule
+  \textbf{Problem Clue} & \textbf{Method / Formula to Use} \\
+  \midrule
+  Center $(h,k)$ and radius $r$ given & Standard form: $(x-h)^2+(y-k)^2=r^2$ \\
+  $x^2+y^2+Dx+Ey+F=0$ given & Complete the square (or $h=-D/2, k=-E/2$) \\
+  3 points on circle given & Substitute into general form; solve for $D,E,F$ \\
+  How many times line hits circle? & Substitute into quadratic; check $\Delta = b^2 - 4ac$ \\
+  Angle vertex at center / on circle / inside / outside & Equal arc / $\frac{1}{2}$ arc / $\frac{1}{2}(\text{sum})$ / $\frac{1}{2}(\text{diff.})$ \\
+  Missing length: chords / secants / secant--tangent & $ab=cd$ / $PA\cdot PB = PC\cdot PD$ / $PT^2 = PA\cdot PB$ \\
+  Region bounded by 2 radii / by a chord & Sector: $\frac{\theta}{360}\pi r^2$ / Segment: Sector $-\frac{1}{2}r^2\sin\theta$ \\
+  Oblique $\triangle$: AAS, ASA, SSA vs.\ SAS, SSS & Law of Sines (check $h$ for SSA) vs.\ Law of Cosines \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\subsec{B. Side-by-Side Core Contrasts}
+\noindent\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+  \toprule
+  \textbf{Comparison Pair} & \textbf{First Concept} & \textbf{Second Concept} \\
+  \midrule
+  Sector vs.\ Segment & Bounded by 2 radii + arc (``pizza slice'') & Bounded by 1 chord + arc (sector $-\triangle$) \\
+  Chord Angle vs.\ Outside Angle & Vertex inside $\rightarrow \frac{1}{2}(\text{arc}_1+\text{arc}_2)$ & Vertex outside $\rightarrow \frac{1}{2}(\text{far}-\text{near})$ \\
+  True vs.\ Quadrant Bearing & 3 digits CW from N ($040^\circ$, $225^\circ$) & N/S angle E/W (N $40^\circ$ E, S $45^\circ$ W) \\
+  Reflection vs.\ Rotation & Reverses orientation (flips figure) & Preserves orientation (turns figure) \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+% ============================================================
+% 5. PRACTICE TEST (15 MCQs) & ANSWER KEY WITH EXPLANATIONS
+% ============================================================
+\subsec{Practice Test --- 15 Multiple-Choice Questions (LC 1--LC 18)}
+\begin{enumerate}\setlength{\itemsep}{1.8pt}\setlength{\parskip}{0pt}\footnotesize
+  \item \textbf{[LC 1]} Standard equation of circle, center $(-2,5)$, $r=7$: \quad (A) $(x-2)^2+(y+5)^2=49$ \quad (B) $(x+2)^2+(y-5)^2=49$ \quad (C) $(x+2)^2+(y-5)^2=7$ \quad (D) $(x-2)^2+(y-5)^2=49$
+  \item \textbf{[LC 2--3]} Center and radius of $x^2+y^2+8x-6y-11=0$: \quad (A) $(-4,3),\,6$ \quad (B) $(4,-3),\,6$ \quad (C) $(-4,3),\,\sqrt{14}$ \quad (D) $(8,-6),\,11$
+  \item \textbf{[LC 3]} Graph of $x^2+y^2-4x+2y+5=0$: \quad (A) Circle, $r=5$ \quad (B) Point $(2,-1)$ \quad (C) No real graph \quad (D) Circle, $r=\sqrt{5}$
+  \item \textbf{[LC 5]} General equation through $(0,0),(6,0),(0,-8)$: \quad (A) $x^2+y^2-6x+8y=0$ \quad (B) $x^2+y^2+6x-8y=0$ \quad (C) $x^2+y^2-6x-8y=0$ \quad (D) $x^2+y^2-3x+4y=25$
+  \item \textbf{[LC 6]} Solutions to $x^2+y^2=20$ and $y=x-2$: \quad (A) $(4,2)$ only \quad (B) $(4,2),(-2,-4)$ \quad (C) $(-4,2),(2,-4)$ \quad (D) None
+  \item \textbf{[LC 7]} Intersections of $y=5$ and $x^2+y^2=25$: \quad (A) $0$ \quad (B) $1$ (tangent) \quad (C) $2$ (secant) \quad (D) $3$
+  \item \textbf{[LC 10c]} Jeepney tire $r=35\text{ cm}$, $\theta=120^\circ$ ($\pi\approx\frac{22}{7}$), arc $s$: \quad (A) $36.67\text{ cm}$ \quad (B) $73.33\text{ cm}$ \quad (C) $110\text{ cm}$ \quad (D) $220\text{ cm}$
+  \item \textbf{[LC 10b]} Inscribed $\angle ABC$ intercepts $136^\circ$ arc. $m\angle ABC=$ \quad (A) $272^\circ$ \quad (B) $136^\circ$ \quad (C) $68^\circ$ \quad (D) $44^\circ$
+  \item \textbf{[LC 10e]} Two secants intercept $150^\circ$ and $54^\circ$ arcs. $m\angle P=$ \quad (A) $102^\circ$ \quad (B) $96^\circ$ \quad (C) $48^\circ$ \quad (D) $24^\circ$
+  \item \textbf{[LC 11a]} Chords meet at $E$; $AE=4, EB=9, CE=6$. $ED=$ \quad (A) $5$ \quad (B) $6$ \quad (C) $7.5$ \quad (D) $12$
+  \item \textbf{[LC 11c]} Tangent $PT=10$, external secant $PB=5$. Whole secant $PA=$ \quad (A) $15$ \quad (B) $20$ \quad (C) $25$ \quad (D) $50$
+  \item \textbf{[LC 14]} Minor segment area ($r=10\text{ m}, \theta=90^\circ$): \quad (A) $28.5\text{ m}^2$ \quad (B) $50.0\text{ m}^2$ \quad (C) $78.5\text{ m}^2$ \quad (D) $128.5\text{ m}^2$
+  \item \textbf{[LC 15]} $\triangle ABC$: $A=30^\circ, b=12, a=8$. Number of triangles: \quad (A) $0$ \quad (B) $1$ \quad (C) $2$ \quad (D) Infinite
+  \item \textbf{[LC 16]} $\triangle XYZ$: $x=5, y=7, Z=60^\circ$. Side $z=$ \quad (A) $\sqrt{39}$ \quad (B) $\sqrt{74}$ \quad (C) $\sqrt{109}$ \quad (D) $6$
+  \item \textbf{[LC 18]} Rotate $M(4,-3)$ by $90^\circ$ CCW about origin: \quad (A) $(-3,4)$ \quad (B) $(3,4)$ \quad (C) $(-4,3)$ \quad (D) $(3,-4)$
+\end{enumerate}
+
+\subsec{Answer Key with One-Sentence Explanations}
+\noindent\scriptsize
+\begin{tabularx}{\linewidth}{@{}lX|lX@{}}
+  \toprule
+  \textbf{\# / Key} & \textbf{Explanation} & \textbf{\# / Key} & \textbf{Explanation} \\
+  \midrule
+  \textbf{1. B} & Substitute $h=-2,k=5,r=7$ into $(x-h)^2+(y-k)^2=r^2$. & \textbf{9. C} & Outside angle: $\frac{1}{2}(150^\circ-54^\circ)=48^\circ$. \\
+  \textbf{2. A} & Completing square gives $(x+4)^2+(y-3)^2=36$. & \textbf{10. B} & Intersecting chords: $4(9)=6\cdot ED \Rightarrow ED=6$. \\
+  \textbf{3. B} & $(x-2)^2+(y+1)^2=0$ represents point $(2,-1)$. & \textbf{11. B} & Secant--tangent: $10^2=5\cdot PA \Rightarrow PA=20$. \\
+  \textbf{4. A} & $(0,0)\Rightarrow F=0$; $(6,0)\Rightarrow D=-6$; $(0,-8)\Rightarrow E=8$. & \textbf{12. A} & $25\pi - \frac{1}{2}(100)\sin 90^\circ \approx 78.54 - 50 = 28.5\text{ m}^2$. \\
+  \textbf{5. B} & $2x^2-4x-16=0\Rightarrow x=4,-2$, giving $(4,2),(-2,-4)$. & \textbf{13. C} & $h=12\sin 30^\circ=6$; since $6<8<12$, 2 triangles exist. \\
+  \textbf{6. B} & $x^2+25=25\Rightarrow x=0$ ($\Delta=0$, tangent at $(0,5)$). & \textbf{14. A} & $z^2=25+49-2(5)(7)(0.5)=39\Rightarrow z=\sqrt{39}$. \\
+  \textbf{7. B} & $s=\frac{120}{360}\cdot 2\cdot\frac{22}{7}\cdot 35=\frac{220}{3}\approx 73.33\text{ cm}$. & \textbf{15. B} & $90^\circ$ CCW rule $(-y,x)$ maps $(4,-3)$ to $(3,4)$. \\
+  \textbf{8. C} & Inscribed angle is half the arc: $136^\circ/2=68^\circ$. & & \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+% ============================================================
+% 6. LAST-MINUTE MEMORIZATION TIPS
+% ============================================================
+\vspace{5pt}
+\noindent\fcolorbox{olivePrimary}{limeTint!55}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \small\textbf{\color{oliveDark}LAST-MINUTE MEMORIZATION TIPS}\\[2pt]
+    \footnotesize
+    $\bullet$ \textbf{Part A (Circles):} Flip signs for $(h,k)$; halve $D,E$ and negate; check $r^2 > 0$. \quad
+    $\bullet$ \textbf{Part B (Systems):} $\Delta$: \textbf{2--1--0} ($>0$, $=0$, $<0$).\\
+    $\bullet$ \textbf{Part C (Angles/Lengths):} \textbf{I-I-O} (Inscribed = half, Inside = half \emph{sum}, Outside = half \emph{diff}); secant uses \emph{Whole $\times$ External}.\\
+    $\bullet$ \textbf{Part D (Sectors):} Segment = Pie $-$ Slice; check calculator \textbf{DEG/RAD}.\\
+    $\bullet$ \textbf{Part E (Triangles/Maps):} \textbf{SAS/SSS $\rightarrow$ Cosines}; \textbf{AAS/ASA/SSA $\rightarrow$ Sines} (always check $h=b\sin A$ for SSA); bearings go \textbf{CW from N}.\\
+    $\bullet$ \textbf{Study Priority:} Master completing the square (LC 2--3), angle/segment theorems (LC 10--11), and SSA/Cosines (LC 15--16) first.
+  }%
+}
+
+\end{document}
