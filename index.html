@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 10 Mathematics — Term 3 Interactive Reviewer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --olive: #4d7c0f;
+      --olive-dark: #365314;
+      --lime-tint: #ecfccb;
+      --lime-soft: #f7fee7;
+      --amber: #b45309;
+      --amber-tint: #fef3c7;
+      --paper: #fbfdf7;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .matrix-table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      border: 1.5px solid #1f2937;
+    }
+    .matrix-part-cell {
+      background-color: var(--lime-tint);
+      color: var(--olive-dark);
+      font-weight: 800;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .remember-box {
+      background-color: var(--amber-tint);
+      border: 1.5px solid var(--amber);
+      border-left-width: 5px;
+    }
+    .example-box {
+      background-color: var(--lime-soft);
+      border: 1px solid #84cc16;
+      border-left: 4px solid var(--olive);
+    }
+    .proof-box {
+      background-color: #f8fafc;
+      border: 1px solid #94a3b8;
+      border-left: 4px solid #475569;
+    }
+    .q-heading {
+      font-weight: 700;
+      font-style: italic;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background-color: var(--olive);
+      color: #ffffff;
+      border-color: var(--olive);
+    }
+    .sidebar-item.active {
+      background-color: var(--lime-tint);
+      color: var(--olive-dark);
+      border-left: 3px solid var(--olive);
+      font-weight: 700;
+    }
+    .flashcard-inner {
+      min-height: 250px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .math-inline-fallback {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    }
+    @media (max-width: 1023px) {
+      #sidebar-panel {
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      #sidebar-panel.open {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Masthead -->
+  <header class="sticky top-0 z-40 bg-white border-b-2 border-[#4d7c0f] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle lesson outline"
+          class="lg:hidden p-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-lime-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#4d7c0f] truncate">
+            MATHEMATICS TERM 3 — REVIEWER
+          </h1>
+          <p class="text-xs text-slate-600 truncate">
+            Grade 10 &bull; SCP–STEM Curriculum (June 2026) &bull; Measurement &amp; Geometry (MG) &bull; LC 1–LC 18
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Progress Badge -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex flex-col items-end">
+          <span class="text-[11px] font-semibold text-slate-500">LC Mastery</span>
+          <div class="flex items-center gap-2">
+            <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="top-progress-bar" class="h-full bg-[#4d7c0f] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <span id="top-progress-text" class="text-xs font-bold text-[#365314]">0/18</span>
+          </div>
+        </div>
+        <span class="sm:hidden text-xs font-bold px-2.5 py-1 rounded-full bg-[#ecfccb] text-[#365314]" id="mobile-progress-badge">0/18</span>
+      </div>
+    </div>
+
+    <!-- Navigation Mode Tabs -->
+    <nav class="bg-[#f7fee7] border-t border-lime-200 px-3 py-2 overflow-x-auto" aria-label="Reviewer views">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+        <button type="button" data-view="matrix" class="tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-lime-300 bg-white text-slate-700 hover:bg-lime-50 transition">
+          Organization Matrix
+        </button>
+        <button type="button" data-view="reader" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-lime-300 bg-white text-slate-700 hover:bg-lime-50 transition">
+          Study Reader &amp; LCs
+        </button>
+        <button type="button" data-view="labs" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-lime-300 bg-white text-slate-700 hover:bg-lime-50 transition">
+          Interactive Labs
+        </button>
+        <button type="button" data-view="flashcards" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-lime-300 bg-white text-slate-700 hover:bg-lime-50 transition">
+          Formula Flashcards
+        </button>
+        <button type="button" data-view="quiz" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-lime-300 bg-white text-slate-700 hover:bg-lime-50 transition">
+          Practice Quiz
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-black/40 z-30 lg:hidden"></div>
+
+    <!-- Left "Organization Of Lessons" Outline Sidebar -->
+    <aside id="sidebar-panel" class="fixed lg:sticky top-0 lg:top-[106px] left-0 z-40 lg:z-10 h-screen lg:h-[calc(100vh-106px)] w-72 shrink-0 bg-white border-r border-slate-200 overflow-y-auto p-4">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#4d7c0f]">Organization Of Lessons</span>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden text-slate-500 hover:text-slate-800 text-sm font-bold px-2">Close</button>
+      </div>
+
+      <div class="mb-3">
+        <input id="sidebar-search" type="search" placeholder="Search topic, theorem, LC..."
+          class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#4d7c0f]" />
+      </div>
+
+      <ul id="sidebar-outline" class="space-y-1 text-xs">
+        <li>
+          <button type="button" data-part="A" class="sidebar-item active w-full text-left px-3 py-2 rounded-md border-l-3 border-transparent hover:bg-lime-50">
+            <span class="font-bold text-[#365314]">Part A</span> &mdash; Circle Equations &amp; Graphs
+            <div class="text-[11px] text-slate-500 font-normal">LC 1–LC 5 &bull; Standard &amp; General</div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part="B" class="sidebar-item w-full text-left px-3 py-2 rounded-md border-l-3 border-transparent hover:bg-lime-50">
+            <span class="font-bold text-[#365314]">Part B</span> &mdash; Nonlinear Systems
+            <div class="text-[11px] text-slate-500 font-normal">LC 6–LC 8 &bull; Discriminant &amp; Models</div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part="C" class="sidebar-item w-full text-left px-3 py-2 rounded-md border-l-3 border-transparent hover:bg-lime-50">
+            <span class="font-bold text-[#365314]">Part C</span> &mdash; Circle Theorems &amp; Proofs
+            <div class="text-[11px] text-slate-500 font-normal">LC 9–LC 12 &bull; Arcs, Angles, Lengths</div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part="D" class="sidebar-item w-full text-left px-3 py-2 rounded-md border-l-3 border-transparent hover:bg-lime-50">
+            <span class="font-bold text-[#365314]">Part D</span> &mdash; Sectors &amp; Segments
+            <div class="text-[11px] text-slate-500 font-normal">LC 13–LC 14 &bull; Areas &amp; Radian Mode</div>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part="E" class="sidebar-item w-full text-left px-3 py-2 rounded-md border-l-3 border-transparent hover:bg-lime-50">
+            <span class="font-bold text-[#365314]">Part E</span> &mdash; Triangles, Bearings &amp; Maps
+            <div class="text-[11px] text-slate-500 font-normal">LC 15–LC 18 &bull; LoS, LoC, Transforms</div>
+          </button>
+        </li>
+      </ul>
+
+      <div class="mt-5 pt-4 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600">LC Checklist</span>
+          <button id="reset-lc-btn" type="button" class="text-[11px] text-[#b45309] hover:underline font-semibold">Reset</button>
+        </div>
+        <div id="lc-checklist-sidebar" class="space-y-1 max-h-60 overflow-y-auto pr-1 text-[11px]"></div>
+      </div>
+    </aside>
+
+    <!-- Dynamic Main Content Container -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+
+      <!-- ===================================== -->
+      <!-- VIEW 1: ORGANIZATION MATRIX (HOME)    -->
+      <!-- ===================================== -->
+      <section id="view-matrix" class="view-section space-y-6">
+        <div class="text-center max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4d7c0f] tracking-tight">GRADE 10 MATHEMATICS REVIEWER</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Term 3 &bull; Measurement &amp; Geometry (MG) &bull; LC 1–LC 18 &bull; DepEd SCP–STEM Curriculum (June 2026), pp. 84–88.
+          </p>
+        </div>
+
+        <!-- Jaye Anne's Signature Bordered Matrix Table -->
+        <div class="overflow-x-auto bg-white shadow-sm">
+          <table class="matrix-table text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#4d7c0f] text-white">
+                <th colspan="2" class="py-3 px-4 text-center text-base font-extrabold tracking-wide">Organization Of Lessons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hover:bg-[#f7fee7] cursor-pointer transition" data-jump-part="A">
+                <td class="matrix-part-cell w-24 sm:w-28 py-3 px-2">Part A</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900">1. Equation of a Circle and Its Graph</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-lime-100 text-[#365314]">LC 1–LC 5</span>
+                  </div>
+                  <ul class="mt-1 ml-5 list-[lower-alpha] text-slate-700 space-y-0.5 text-xs sm:text-sm">
+                    <li>Standard (Center–Radius) Form vs. General Form</li>
+                    <li>Completing the Square &amp; Classifying Real / Point / Imaginary Circles</li>
+                    <li>Sketching Circles &amp; Circle Through Three Non-Collinear Points</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="hover:bg-[#f7fee7] cursor-pointer transition" data-jump-part="B">
+                <td class="matrix-part-cell py-3 px-2">Part B</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900">1. Systems Involving Lines, Circles, and Parabolas</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-lime-100 text-[#365314]">LC 6–LC 8</span>
+                  </div>
+                  <ul class="mt-1 ml-5 list-[lower-alpha] text-slate-700 space-y-0.5 text-xs sm:text-sm">
+                    <li>Algebraic Methods (Substitution &amp; Elimination)</li>
+                    <li>Discriminant \(\Delta = b^2 - 4ac\) &amp; Number of Solutions (2, 1, or 0)</li>
+                    <li>Graphical Analysis &amp; Real-Life Modeling Problems</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="hover:bg-[#f7fee7] cursor-pointer transition" data-jump-part="C">
+                <td class="matrix-part-cell py-3 px-2">Part C</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900">1. Arcs, Angles, Chords, Secants &amp; Tangents of a Circle</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-lime-100 text-[#365314]">LC 9–LC 12</span>
+                  </div>
+                  <ul class="mt-1 ml-5 list-[lower-alpha] text-slate-700 space-y-0.5 text-xs sm:text-sm">
+                    <li>Central Angles, Inscribed Angles &amp; Arc Lengths</li>
+                    <li>Angle Theorems (Intersecting Chords, Secants, Tangents)</li>
+                    <li>Segment Length Theorems (Power of a Point) &amp; Formal Proofs</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="hover:bg-[#f7fee7] cursor-pointer transition" data-jump-part="D">
+                <td class="matrix-part-cell py-3 px-2">Part D</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900">1. Sectors and Segments of a Circle</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-lime-100 text-[#365314]">LC 13–LC 14</span>
+                  </div>
+                  <ul class="mt-1 ml-5 list-[lower-alpha] text-slate-700 space-y-0.5 text-xs sm:text-sm">
+                    <li>Sector Area &amp; Triangle Subtraction for Minor/Major Segments</li>
+                    <li>Degree vs. Radian Formulas &amp; Calculator Mode Checks</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr class="hover:bg-[#f7fee7] cursor-pointer transition" data-jump-part="E">
+                <td class="matrix-part-cell py-3 px-2">Part E</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-slate-900">1. Oblique Triangles, Bearings &amp; Coordinate Transformations</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-lime-100 text-[#365314]">LC 15–LC 18</span>
+                  </div>
+                  <ul class="mt-1 ml-5 list-[lower-alpha] text-slate-700 space-y-0.5 text-xs sm:text-sm">
+                    <li>Law of Sines &amp; The SSA Ambiguous Case (0, 1, or 2 Triangles)</li>
+                    <li>Law of Cosines (SAS &amp; SSS)</li>
+                    <li>True &amp; Quadrant Bearings on the Cartesian Plane</li>
+                    <li>Translations, Reflections &amp; Rotations Using Coordinates</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Master Term Tree SVG -->
+        <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-6 shadow-sm">
+          <h3 class="text-sm font-extrabold text-[#365314] text-center mb-3">
+            Master Term Tree: Grade 10 Mathematics &mdash; Term 3 (Measurement &amp; Geometry)
+          </h3>
+          <div class="overflow-x-auto">
+            <svg viewBox="0 0 860 320" class="w-full min-w-[640px] h-auto" role="img" aria-label="Grade 10 Math Term 3 Term Tree Diagram">
+              <defs>
+                <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                  <polygon points="0 0, 8 3.5, 0 7" fill="#4d7c0f" />
+                </marker>
+                <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+                  <polygon points="0 0, 8 3.5, 0 7" fill="#b45309" />
+                </marker>
+              </defs>
+              <!-- Root -->
+              <rect x="275" y="12" width="310" height="48" rx="8" fill="#4d7c0f" />
+              <text x="430" y="33" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Grade 10 Math — Term 3</text>
+              <text x="430" y="50" text-anchor="middle" fill="#ecfccb" font-size="11">Measurement and Geometry (MG) • 6 Content Standards</text>
+
+              <!-- Connectors -->
+              <path d="M430 60 L430 82 L105 82 L105 102" fill="none" stroke="#4d7c0f" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+              <path d="M430 82 L320 82 L320 102" fill="none" stroke="#4d7c0f" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+              <path d="M430 82 L540 82 L540 102" fill="none" stroke="#4d7c0f" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+              <path d="M430 82 L755 82 L755 102" fill="none" stroke="#4d7c0f" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+
+              <!-- Branch Nodes -->
+              <g class="cursor-pointer" data-jump-part="A">
+                <rect x="20" y="105" width="170" height="62" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.6"/>
+                <text x="105" y="126" text-anchor="middle" fill="#365314" font-size="12" font-weight="700">Part A: Circles</text>
+                <text x="105" y="142" text-anchor="middle" fill="#334155" font-size="10.5">CS 1 • LC 1–LC 5</text>
+                <text x="105" y="157" text-anchor="middle" fill="#475569" font-size="10">(x−h)² + (y−k)² = r²</text>
+              </g>
+              <g class="cursor-pointer" data-jump-part="B">
+                <rect x="235" y="105" width="170" height="62" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.6"/>
+                <text x="320" y="126" text-anchor="middle" fill="#365314" font-size="12" font-weight="700">Part B: Systems</text>
+                <text x="320" y="142" text-anchor="middle" fill="#334155" font-size="10.5">CS 2 • LC 6–LC 8</text>
+                <text x="320" y="157" text-anchor="middle" fill="#475569" font-size="10">Lines, Circles, Parabolas</text>
+              </g>
+              <g class="cursor-pointer" data-jump-part="C">
+                <rect x="455" y="105" width="170" height="62" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.6"/>
+                <text x="540" y="126" text-anchor="middle" fill="#365314" font-size="12" font-weight="700">Part C: Theorems</text>
+                <text x="540" y="142" text-anchor="middle" fill="#334155" font-size="10.5">CS 3–4 • LC 9–LC 12</text>
+                <text x="540" y="157" text-anchor="middle" fill="#475569" font-size="10">Arcs, Angles &amp; Proofs</text>
+              </g>
+              <g class="cursor-pointer" data-jump-part="D">
+                <rect x="670" y="105" width="170" height="62" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.6"/>
+                <text x="755" y="126" text-anchor="middle" fill="#365314" font-size="12" font-weight="700">Part D &amp; E</text>
+                <text x="755" y="142" text-anchor="middle" fill="#334155" font-size="10.5">CS 5–6 • LC 13–LC 16</text>
+                <text x="755" y="157" text-anchor="middle" fill="#475569" font-size="10">Sectors, LoS &amp; LoC</text>
+              </g>
+
+              <!-- Analytic Extensions Row -->
+              <path d="M755 167 L755 186 L320 186 L320 202" fill="none" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+              <path d="M540 186 L540 202" fill="none" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+              <g class="cursor-pointer" data-jump-part="E">
+                <rect x="235" y="205" width="170" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                <text x="320" y="225" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">LC 17: Bearings</text>
+                <text x="320" y="241" text-anchor="middle" fill="#78350f" font-size="10">True (000°) &amp; Quadrant</text>
+              </g>
+              <g class="cursor-pointer" data-jump-part="E">
+                <rect x="455" y="205" width="170" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+                <text x="540" y="225" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">LC 18: Transformations</text>
+                <text x="540" y="241" text-anchor="middle" fill="#78350f" font-size="10">Translations, Reflections, Rotations</text>
+              </g>
+
+              <!-- Performance Standards Bar -->
+              <rect x="20" y="268" width="820" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+              <text x="430" y="285" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">4 DepEd Performance Standards (p. 85)</text>
+              <text x="430" y="300" text-anchor="middle" fill="#334155" font-size="10">(1) Oblique triangles via LoS &amp; LoC &bull; (2) Circle angle, arc, chord, secant &amp; tangent properties &bull; (3) Sector &amp; segment areas &bull; (4) Cartesian transformations</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Master Review: Important Comparisons -->
+        <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wide text-[#4d7c0f]">Master Review — Quick Identification Guide</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border border-slate-300">
+              <thead class="bg-[#ecfccb] text-[#365314]">
+                <tr><th class="p-2 text-left border border-slate-300">Clue</th><th class="p-2 text-left border border-slate-300">Best Method / Formula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="p-2 border border-slate-300">Center \((h,k)\), radius \(r\)</td><td class="p-2 border border-slate-300">\((x-h)^2+(y-k)^2=r^2\)</td></tr>
+                <tr><td class="p-2 border border-slate-300">General form \(x^2+y^2+Dx+Ey+F=0\)</td><td class="p-2 border border-slate-300">Complete the square; \(h=-D/2,\; k=-E/2\)</td></tr>
+                <tr><td class="p-2 border border-slate-300">Line–circle intersections</td><td class="p-2 border border-slate-300">Substitute &rarr; \(\Delta=b^2-4ac\) (\(&gt;0:2,\;=0:1,\;&lt;0:0\))</td></tr>
+                <tr><td class="p-2 border border-slate-300">Angles: center / inscribed / inside / outside</td><td class="p-2 border border-slate-300">Arc / \(\tfrac{1}{2}\)arc / \(\tfrac{1}{2}\)(sum) / \(\tfrac{1}{2}\)(diff.)</td></tr>
+                <tr><td class="p-2 border border-slate-300">Lengths: chords / secants / secant–tangent</td><td class="p-2 border border-slate-300">\(ab=cd\) / \(PA\cdot PB=PC\cdot PD\) / \(PT^2=PA\cdot PB\)</td></tr>
+                <tr><td class="p-2 border border-slate-300">Sector vs. Minor Segment</td><td class="p-2 border border-slate-300">\(\tfrac{\theta}{360^\circ}\pi r^2\) vs. Sector \(-\tfrac{1}{2}r^2\sin\theta\)</td></tr>
+                <tr><td class="p-2 border border-slate-300">Oblique \(\triangle\): AAS/ASA/SSA vs. SAS/SSS</td><td class="p-2 border border-slate-300">Law of Sines (check \(h\) for SSA) vs. Law of Cosines</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Last-Minute Memorization Tips -->
+        <div class="remember-box rounded-lg p-4 text-xs sm:text-sm text-amber-950 space-y-1">
+          <div class="font-extrabold uppercase tracking-wide text-[#b45309]">Last-Minute Memorization Tips</div>
+          <div>&bull; <strong>Part A:</strong> Flip signs for \((h,k)\); check \(r^2 &gt; 0\). &nbsp;&bull; <strong>Part B:</strong> \(\Delta\) gives <strong>2–1–0</strong> solutions.</div>
+          <div>&bull; <strong>Part C:</strong> <strong>I-I-O</strong> (Inscribed = half, Inside = half sum, Outside = half diff.); secants use <em>Whole &times; External</em>.</div>
+          <div>&bull; <strong>Part D:</strong> Segment = Pie &minus; Slice; match calculator <strong>DEG/RAD</strong>. &nbsp;&bull; <strong>Part E:</strong> <strong>SAS/SSS &rarr; Cosines</strong>; <strong>SSA &rarr; check \(h=b\sin A\)</strong>; bearings CW from N.</div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 2: STUDY READER & LC CHECKLIST   -->
+      <!-- ===================================== -->
+      <section id="view-reader" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" id="part-pills">
+            <button type="button" data-part="A" class="part-pill px-3 py-1.5 rounded-full text-xs font-bold border border-[#4d7c0f] bg-[#4d7c0f] text-white">Part A</button>
+            <button type="button" data-part="B" class="part-pill px-3 py-1.5 rounded-full text-xs font-bold border border-lime-300 bg-white text-[#365314]">Part B</button>
+            <button type="button" data-part="C" class="part-pill px-3 py-1.5 rounded-full text-xs font-bold border border-lime-300 bg-white text-[#365314]">Part C</button>
+            <button type="button" data-part="D" class="part-pill px-3 py-1.5 rounded-full text-xs font-bold border border-lime-300 bg-white text-[#365314]">Part D</button>
+            <button type="button" data-part="E" class="part-pill px-3 py-1.5 rounded-full text-xs font-bold border border-lime-300 bg-white text-[#365314]">Part E</button>
+          </div>
+          
+        </div>
+
+        <article id="reader-content" class="bg-white border border-slate-300 rounded-xl p-5 sm:p-7 shadow-sm space-y-5"></article>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 3: INTERACTIVE VISUAL LABS       -->
+      <!-- ===================================== -->
+      <section id="view-labs" class="view-section hidden space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+          <!-- Lab 1: Circle Equation & Grapher -->
+          <div class="bg-white border border-slate-300 rounded-xl p-5 shadow-sm flex flex-col gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#4d7c0f]">Lab 1: Circle Equation &amp; Grapher (LC 1–LC 4)</h3>
+              
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="font-semibold">Center \(h\): <strong id="lbl-h">1</strong></span>
+                <input id="inp-h" type="range" min="-5" max="5" step="1" value="1" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Center \(k\): <strong id="lbl-k">-1</strong></span>
+                <input id="inp-k" type="range" min="-5" max="5" step="1" value="-1" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Radius \(r\): <strong id="lbl-r">3</strong></span>
+                <input id="inp-r" type="range" min="1" max="6" step="0.5" value="3" class="w-full accent-[#4d7c0f]"/>
+              </label>
+            </div>
+            <div class="bg-[#f7fee7] border border-lime-200 rounded-lg p-3 text-xs sm:text-sm space-y-1" id="circle-eq-out"></div>
+            <svg id="svg-circle-lab" viewBox="-8 -8 16 16" class="w-full max-h-64 bg-slate-50 rounded-lg border border-slate-200"></svg>
+          </div>
+
+          <!-- Lab 2: Circle-Line Intersection & Discriminant -->
+          <div class="bg-white border border-slate-300 rounded-xl p-5 shadow-sm flex flex-col gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#4d7c0f]">Lab 2: Circle–Line Intersection Lab (LC 6–LC 7)</h3>
+              
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="font-semibold">Radius \(r\): <strong id="lbl-ir">4</strong></span>
+                <input id="inp-ir" type="range" min="2" max="6" step="1" value="4" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Slope \(m\): <strong id="lbl-im">1</strong></span>
+                <input id="inp-im" type="range" min="-2" max="2" step="0.5" value="1" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Intercept \(b\): <strong id="lbl-ib">2</strong></span>
+                <input id="inp-ib" type="range" min="-7" max="7" step="0.5" value="2" class="w-full accent-[#4d7c0f]"/>
+              </label>
+            </div>
+            <div class="rounded-lg p-3 text-xs sm:text-sm border" id="inter-out"></div>
+            <svg id="svg-inter-lab" viewBox="-8 -8 16 16" class="w-full max-h-64 bg-slate-50 rounded-lg border border-slate-200"></svg>
+          </div>
+
+          <!-- Lab 3: Sector & Segment Visualizer -->
+          <div class="bg-white border border-slate-300 rounded-xl p-5 shadow-sm flex flex-col gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#4d7c0f]">Lab 3: Sector &amp; Segment Visualizer (LC 13–LC 14)</h3>
+              
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1">
+                <span class="font-semibold">Radius \(r\): <strong id="lbl-sr">10</strong> units</span>
+                <input id="inp-sr" type="range" min="2" max="20" step="1" value="10" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Central angle \(\theta\): <strong id="lbl-st">90</strong>&deg;</span>
+                <input id="inp-st" type="range" min="15" max="175" step="5" value="90" class="w-full accent-[#4d7c0f]"/>
+              </label>
+            </div>
+            <div class="bg-[#fef3c7] border border-amber-300 rounded-lg p-3 text-xs sm:text-sm grid grid-cols-2 gap-2" id="sector-out"></div>
+            <svg id="svg-sector-lab" viewBox="-120 -120 240 240" class="w-full max-h-64 bg-slate-50 rounded-lg border border-slate-200"></svg>
+          </div>
+
+          <!-- Lab 4: SSA Ambiguous Case & Transformations -->
+          <div class="bg-white border border-slate-300 rounded-xl p-5 shadow-sm flex flex-col gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#4d7c0f]">Lab 4: SSA Ambiguous Case &amp; Rigid Transforms (LC 15, LC 18)</h3>
+              
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label class="space-y-1">
+                <span class="font-semibold">\(\angle A\): <strong id="lbl-ssaA">30</strong>&deg;</span>
+                <input id="inp-ssaA" type="range" min="15" max="120" step="5" value="30" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Side \(b\): <strong id="lbl-ssab">12</strong></span>
+                <input id="inp-ssab" type="range" min="5" max="18" step="1" value="12" class="w-full accent-[#4d7c0f]"/>
+              </label>
+              <label class="space-y-1">
+                <span class="font-semibold">Side \(a\): <strong id="lbl-ssaa">8</strong></span>
+                <input id="inp-ssaa" type="range" min="2" max="20" step="1" value="8" class="w-full accent-[#4d7c0f]"/>
+              </label>
+            </div>
+            <div id="ssa-out" class="rounded-lg p-3 text-xs sm:text-sm border"></div>
+
+            <div class="pt-3 border-t border-slate-200 space-y-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-[#365314]">Point \(P(3, 2)\) Transform:</span>
+                <select id="sel-transform" class="px-2 py-1 rounded border border-slate-300 bg-white">
+                  <option value="trans">Translate &lt;-4, 1&gt;</option>
+                  <option value="refx">Reflect over x-axis</option>
+                  <option value="refy">Reflect over y-axis</option>
+                  <option value="refyx">Reflect over y = x</option>
+                  <option value="rot90">Rotate 90° CCW</option>
+                  <option value="rot180">Rotate 180°</option>
+                  <option value="rot270">Rotate 270° CCW (90° CW)</option>
+                </select>
+                <span id="transform-result" class="font-bold text-[#b45309]"></span>
+              </div>
+              <svg id="svg-transform-lab" viewBox="-6 -6 12 12" class="w-full max-h-48 bg-slate-50 rounded-lg border border-slate-200"></svg>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 4: FORMULA FLASHCARDS            -->
+      <!-- ===================================== -->
+      <section id="view-flashcards" class="view-section hidden space-y-5 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-[#4d7c0f]">Formula &amp; Theorem Flashcards</h2>
+          <div class="flex items-center gap-2 text-xs">
+            <select id="fc-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              <option value="ALL">All Parts (15 cards)</option>
+              <option value="A">Part A: Circles</option>
+              <option value="B">Part B: Systems</option>
+              <option value="C">Part C: Theorems</option>
+              <option value="D">Part D: Sectors</option>
+              <option value="E">Part E: Triangles &amp; Maps</option>
+            </select>
+            <button id="fc-shuffle" type="button" class="px-3 py-1.5 rounded-lg border border-lime-300 bg-white font-semibold hover:bg-lime-50">Shuffle</button>
+          </div>
+        </div>
+
+        <div id="fc-card" class="flashcard-inner cursor-pointer bg-white border-2 border-[#4d7c0f] rounded-2xl p-6 sm:p-8 shadow-md flex flex-col justify-between" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="flex items-center justify-between text-xs">
+            <span id="fc-badge" class="font-bold px-2.5 py-0.5 rounded-full bg-[#ecfccb] text-[#365314]"></span>
+            <span id="fc-counter" class="text-slate-500 font-semibold"></span>
+          </div>
+          <div class="my-6 text-center space-y-3">
+            <p id="fc-prompt" class="text-lg sm:text-xl font-bold text-slate-900"></p>
+            <div id="fc-back" class="hidden space-y-3 pt-4 border-t border-dashed border-lime-300">
+              <div id="fc-formula" class="text-base sm:text-lg text-[#365314]"></div>
+              <div id="fc-example" class="text-xs sm:text-sm text-slate-600 bg-[#f7fee7] p-3 rounded-lg"></div>
+            </div>
+          </div>
+          <div class="text-center text-xs text-slate-500" id="fc-hint">Tap / Space to flip</div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="fc-prev" type="button" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold hover:bg-slate-50">Previous</button>
+          <button id="fc-flip-btn" type="button" class="px-5 py-2 rounded-lg bg-[#4d7c0f] text-white text-sm font-bold hover:bg-[#365314]">Flip Card</button>
+          <button id="fc-next" type="button" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold hover:bg-slate-50">Next</button>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW 5: PRACTICE QUIZ                 -->
+      <!-- ===================================== -->
+      <section id="view-quiz" class="view-section hidden space-y-5 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-300 rounded-xl p-4 shadow-sm">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#4d7c0f]">Practice Quiz (15 DepEd-Aligned Items)</h2>
+            
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-extrabold px-3 py-1.5 rounded-lg bg-[#ecfccb] text-[#365314]" id="quiz-score">Score: 0 / 0</span>
+            <button id="quiz-reset" type="button" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-[#fef3c7] text-[#92400e] text-xs font-bold hover:bg-amber-200">Reset Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-list" class="space-y-4"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ======================================================
+    // GROUNDED DATA (DepEd Term 3 Math.pdf, pp. 84-88)
+    // ======================================================
+    const LC_LIST = [
+      { id: "LC1", part: "A", text: "Determine the equation of a circle given radius and center" },
+      { id: "LC2", part: "A", text: "Transform center–radius form to general form and vice versa" },
+      { id: "LC3", part: "A", text: "Determine center and radius from a given equation" },
+      { id: "LC4", part: "A", text: "Sketch the graph of a circle given its equation" },
+      { id: "LC5", part: "A", text: "Find the equation of a circle from three given points" },
+      { id: "LC6", part: "B", text: "Solve systems of lines, parabolas, and circles" },
+      { id: "LC7", part: "B", text: "Analyze intersections and relate to number of solutions" },
+      { id: "LC8", part: "B", text: "Model and solve real-life nonlinear system problems" },
+      { id: "LC9", part: "C", text: "Establish properties of angles, arcs, chords, secants, tangents" },
+      { id: "LC10", part: "C", text: "Solve central, inscribed, arc length, chord/secant/tangent angles" },
+      { id: "LC11", part: "C", text: "Solve lengths of chords, secants, and tangent segments" },
+      { id: "LC12", part: "C", text: "Prove theorems related to circles" },
+      { id: "LC13", part: "D", text: "Define sectors and segments of a circle and find areas" },
+      { id: "LC14", part: "D", text: "Solve problems involving sector and segment areas" },
+      { id: "LC15", part: "E", text: "Apply Law of Sines including SSA ambiguous cases" },
+      { id: "LC16", part: "E", text: "Apply Law of Cosines in oblique triangles" },
+      { id: "LC17", part: "E", text: "Describe point positions using bearings" },
+      { id: "LC18", part: "E", text: "Describe translations, reflections, and rotations via coordinates" }
+    ];
+
+    const PART_CONTENT = {
+      A: `
+        <div class="text-center border-b-2 border-[#4d7c0f] pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#4d7c0f]">PART A — EQUATION OF A CIRCLE &amp; ITS GRAPH</h2>
+          <p class="text-xs font-semibold text-slate-600 mt-1">Content Standard 1 &bull; Learning Competencies LC 1–LC 5</p>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 class="q-heading text-base">What is the Equation of a Circle?</h3>
+            <p class="mt-1">&rarr; A circle is the set of all points \\((x,y)\\) equidistant from a fixed center \\((h,k)\\) by radius \\(r &gt; 0\\).</p>
+            <p class="mt-1">&rarr; Standard (center–radius) form: \\((x - h)^2 + (y - k)^2 = r^2\\). General form: \\(x^2 + y^2 + Dx + Ey + F = 0\\).</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border border-slate-300">
+              <thead class="bg-[#ecfccb] text-[#365314]">
+                <tr><th class="p-2 text-left border border-slate-300">Parameter</th><th class="p-2 text-left border border-slate-300">From Standard Form</th><th class="p-2 text-left border border-slate-300">From General Form</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Center \\((h,k)\\)</td><td class="p-2 border border-slate-300">Read directly from \\((x-h)^2+(y-k)^2\\)</td><td class="p-2 border border-slate-300">\\(h = -\\tfrac{D}{2},\\; k = -\\tfrac{E}{2}\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Radius \\(r\\)</td><td class="p-2 border border-slate-300">\\(r = \\sqrt{r^2}\\)</td><td class="p-2 border border-slate-300">\\(r = \\sqrt{\\tfrac{D^2+E^2}{4} - F}\\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box rounded-lg p-4">
+            <div class="font-bold text-[#365314] mb-1">Worked Example (LC 2 &amp; LC 3 — Mayon Volcano Monitoring Ring):</div>
+            Convert \\(x^2 + y^2 - 6x + 8y - 11 = 0\\) to center–radius form.<br/>
+            1. Group: \\((x^2 - 6x) + (y^2 + 8y) = 11\\)<br/>
+            2. Complete the square: add \\((-3)^2 = 9\\) and \\(4^2 = 16\\) to both sides.<br/>
+            3. Result: \\((x - 3)^2 + (y + 4)^2 = 36\\) &rarr; Center \\((3, -4)\\), Radius \\(r = 6\\text{ km}\\).
+          </div>
+          <div class="remember-box rounded-lg p-4">
+            <strong>Remember:</strong> If \\(r^2 &gt; 0\\) you get a real circle; if \\(r^2 = 0\\) it is a single point circle at \\((h,k)\\); if \\(r^2 &lt; 0\\) there is no real graph. For LC 5 (3 points), substitute each point into \\(x^2+y^2+Dx+Ey+F=0\\) to solve for \\(D, E, F\\).
+          </div>
+        </div>
+      `,
+      B: `
+        <div class="text-center border-b-2 border-[#4d7c0f] pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#4d7c0f]">PART B — SYSTEMS OF LINES, CIRCLES &amp; PARABOLAS</h2>
+          <p class="text-xs font-semibold text-slate-600 mt-1">Content Standard 2 &bull; Learning Competencies LC 6–LC 8</p>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 class="q-heading text-base">How do you classify the number of solutions?</h3>
+            <p class="mt-1">&rarr; Substitute the linear equation into the circle or parabola to form a quadratic \\(ax^2 + bx + c = 0\\).</p>
+            <p class="mt-1">&rarr; Check the discriminant \\(\\Delta = b^2 - 4ac\\):</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs">
+            <div class="border border-lime-300 bg-[#f7fee7] rounded-lg p-3">
+              <div class="font-extrabold text-[#365314] text-sm">\\(\\Delta &gt; 0\\)</div>
+              <div class="mt-1">Secant Line &bull; <strong>2 real solutions</strong></div>
+            </div>
+            <div class="border border-amber-300 bg-[#fef3c7] rounded-lg p-3">
+              <div class="font-extrabold text-[#92400e] text-sm">\\(\\Delta = 0\\)</div>
+              <div class="mt-1">Tangent Line &bull; <strong>1 real solution</strong></div>
+            </div>
+            <div class="border border-slate-300 bg-slate-50 rounded-lg p-3">
+              <div class="font-extrabold text-slate-700 text-sm">\\(\\Delta &lt; 0\\)</div>
+              <div class="mt-1">Exterior Line &bull; <strong>0 real solutions</strong></div>
+            </div>
+          </div>
+          <div class="example-box rounded-lg p-4">
+            <div class="font-bold text-[#365314] mb-1">Worked Example (LC 6 &amp; LC 8 — Coastal Radar Range):</div>
+            Find where the boat path \\(y = x + 1\\) crosses the radar circle \\(x^2 + y^2 = 25\\).<br/>
+            Substitute: \\(x^2 + (x+1)^2 = 25 \\implies 2x^2 + 2x - 24 = 0 \\implies (x+4)(x-3) = 0\\).<br/>
+            Intersections: <strong>\\((-4, -3)\\)</strong> and <strong>\\((3, 4)\\)</strong> (2 real solutions; \\(\\Delta = 49 &gt; 0\\)).
+          </div>
+          <div class="remember-box rounded-lg p-4">
+            <strong>Remember:</strong> A circle and a parabola can intersect at up to <strong>4 points</strong>! Always discard negative values of \\(x^2\\) when solving biquadratic equations.
+          </div>
+        </div>
+      `,
+      C: `
+        <div class="text-center border-b-2 border-[#4d7c0f] pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#4d7c0f]">PART C — ARCS, ANGLES, CHORDS, SECANTS &amp; TANGENTS</h2>
+          <p class="text-xs font-semibold text-slate-600 mt-1">Content Standards 3 &amp; 4 &bull; Learning Competencies LC 9–LC 12</p>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 class="q-heading text-base">What is the Arc Length formula?</h3>
+            <p class="mt-1">&rarr; \\(s = \\dfrac{\\theta}{360^\\circ}\\cdot 2\\pi r\\) (degrees) &nbsp;or&nbsp; \\(s = r\\theta\\) (radians).</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border border-slate-300">
+              <thead class="bg-[#ecfccb] text-[#365314]">
+                <tr><th class="p-2 text-left border border-slate-300">Configuration</th><th class="p-2 text-left border border-slate-300">Angle Formula</th><th class="p-2 text-left border border-slate-300">Length Formula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Central / Inscribed</td><td class="p-2 border border-slate-300">\\(m\\angle_{\\text{cent}} = m\\widehat{AB},\\; m\\angle_{\\text{ins}} = \\tfrac{1}{2}m\\widehat{AB}\\)</td><td class="p-2 border border-slate-300">Angle in semicircle \\(= 90^\\circ\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">2 Intersecting Chords</td><td class="p-2 border border-slate-300">\\(\\tfrac{1}{2}(m\\widehat{AB} + m\\widehat{CD})\\)</td><td class="p-2 border border-slate-300">\\(a\\cdot b = c\\cdot d\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">2 Secants (Outside)</td><td class="p-2 border border-slate-300">\\(\\tfrac{1}{2}(\\text{far arc} - \\text{near arc})\\)</td><td class="p-2 border border-slate-300">\\(PA\\cdot PB = PC\\cdot PD\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Secant &amp; Tangent</td><td class="p-2 border border-slate-300">\\(\\tfrac{1}{2}(\\text{far arc} - \\text{near arc})\\)</td><td class="p-2 border border-slate-300">\\(PT^2 = PA\\cdot PB\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">2 Tangents (Outside)</td><td class="p-2 border border-slate-300">\\(\\tfrac{1}{2}(\\text{major} - \\text{minor})\\)</td><td class="p-2 border border-slate-300">\\(PA = PB\\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="proof-box rounded-lg p-4">
+            <div class="font-bold text-slate-800 mb-1">Formal Proof — Inscribed Angle Theorem (Center on One Side, LC 12):</div>
+            Draw radius \\(\\overline{OA}\\). Since \\(OA = OB\\), \\(\\triangle OAB\\) is isosceles, so \\(m\\angle OBA = m\\angle OAB\\). By the Exterior Angle Theorem, \\(m\\angle AOC = m\\angle OBA + m\\angle OAB = 2\\,m\\angle ABC\\). Since \\(\\angle AOC\\) is a central angle, \\(m\\angle AOC = m\\widehat{AC}\\). Therefore, \\(m\\angle ABC = \\tfrac{1}{2}m\\widehat{AC}\\). &#9632;
+          </div>
+        </div>
+      `,
+      D: `
+        <div class="text-center border-b-2 border-[#4d7c0f] pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#4d7c0f]">PART D — SECTORS &amp; SEGMENTS OF A CIRCLE</h2>
+          <p class="text-xs font-semibold text-slate-600 mt-1">Content Standard 5 &bull; Learning Competencies LC 13–LC 14</p>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 class="q-heading text-base">What is the difference between a sector and a segment?</h3>
+            <p class="mt-1">&rarr; <strong>Sector:</strong> Pie-slice region bounded by <em>two radii</em> and an arc: \\(A_{\\text{sector}} = \\dfrac{\\theta}{360^\\circ}\\pi r^2 = \\dfrac{1}{2}r^2\\theta_{\\text{rad}}\\).</p>
+            <p class="mt-1">&rarr; <strong>Minor Segment:</strong> Region bounded by a <em>chord</em> and its arc: \\(A_{\\text{seg}} = A_{\\text{sector}} - \\dfrac{1}{2}r^2\\sin\\theta\\).</p>
+          </div>
+          <div class="example-box rounded-lg p-4">
+            <div class="font-bold text-[#365314] mb-1">Worked Example (LC 13 &amp; LC 14 — Capiz Window Pane):</div>
+            For radius \\(r = 12\\text{ in}\\) and \\(\\theta = 90^\\circ\\):<br/>
+            &bull; \\(A_{\\text{sector}} = \\tfrac{90^\\circ}{360^\\circ}\\pi(144) = 36\\pi \\approx 113.10\\text{ in}^2\\)<br/>
+            &bull; \\(A_{\\triangle} = \\tfrac{1}{2}(144)\\sin 90^\\circ = 72\\text{ in}^2\\)<br/>
+            &bull; \\(A_{\\text{minor segment}} = 36\\pi - 72 \\approx \\mathbf{41.10\\text{ in}^2}\\).
+          </div>
+          <div class="remember-box rounded-lg p-4">
+            <strong>Remember:</strong> Always match your calculator angle mode (<strong>DEG</strong> vs. <strong>RAD</strong>) when evaluating \\(\\sin\\theta\\)! For a major segment, subtract the minor segment from \\(\\pi r^2\\).
+          </div>
+        </div>
+      `,
+      E: `
+        <div class="text-center border-b-2 border-[#4d7c0f] pb-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#4d7c0f]">PART E — OBLIQUE TRIANGLES, BEARINGS &amp; TRANSFORMATIONS</h2>
+          <p class="text-xs font-semibold text-slate-600 mt-1">Content Standard 6 &amp; Analytic Extensions &bull; Learning Competencies LC 15–LC 18</p>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div>
+            <h3 class="q-heading text-base">Law of Sines vs. Law of Cosines</h3>
+            <p class="mt-1">&rarr; <strong>Law of Sines (AAS, ASA, SSA):</strong> \\(\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C}\\)</p>
+            <p class="mt-1">&rarr; <strong>Law of Cosines (SAS, SSS):</strong> \\(c^2 = a^2 + b^2 - 2ab\\cos C\\) &nbsp;or&nbsp; \\(\\cos C = \\dfrac{a^2+b^2-c^2}{2ab}\\)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border border-slate-300">
+              <thead class="bg-[#ecfccb] text-[#365314]">
+                <tr><th class="p-2 text-left border border-slate-300">Rigid Transformation</th><th class="p-2 text-left border border-slate-300">Coordinate Rule \\((x,y) \\mapsto (x',y')\\)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Translation by \\(\\langle h, k \\rangle\\)</td><td class="p-2 border border-slate-300">\\((x+h,\\; y+k)\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Reflection: x-axis / y-axis / y=x</td><td class="p-2 border border-slate-300">\\((x,-y)\\) / \\((-x,y)\\) / \\((y,x)\\)</td></tr>
+                <tr><td class="p-2 border border-slate-300 font-semibold">Rotation 90° CCW / 180° / 270° CCW</td><td class="p-2 border border-slate-300">\\((-y,x)\\) / \\((-x,-y)\\) / \\((y,-x)\\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="example-box rounded-lg p-4">
+            <div class="font-bold text-[#365314] mb-1">Worked Example (LC 15–LC 17 — Legazpi to Catanduanes Boats):</div>
+            Boat A sails \\(18\\text{ km}\\) at bearing \\(030^\\circ\\), Boat B sails \\(24\\text{ km}\\) at \\(110^\\circ\\). Included angle \\(= 110^\\circ - 30^\\circ = 80^\\circ\\).<br/>
+            \\(d = \\sqrt{18^2 + 24^2 - 2(18)(24)\\cos 80^\\circ} \\approx \\mathbf{27.39\\text{ km}}\\).
+          </div>
+          <div class="remember-box rounded-lg p-4">
+            <strong>Remember:</strong> True bearings are 3-digit angles measured <strong>clockwise from North (000°)</strong>. For acute \\(\\angle A\\) in SSA, compute \\(h = b\\sin A\\): if \\(h &lt; a &lt; b\\), there are <strong>2 triangles</strong> (\\(B_1\\) and \\(180^\\circ - B_1\\)).
+          </div>
+        </div>
+      `
+    };
+
+    const FLASHCARDS = [
+      { part: "A", badge: "Part A • LC 1", prompt: "Standard (Center–Radius) Form of a Circle", formula: "$$(x - h)^2 + (y - k)^2 = r^2$$", example: "Center \\((-2, 5)\\), radius \\(7\\) &rarr; \\((x+2)^2+(y-5)^2=49\\)" },
+      { part: "A", badge: "Part A • LC 3", prompt: "Center and Radius from General Form", formula: "$$h = -\\frac{D}{2},\\; k = -\\frac{E}{2},\\; r = \\sqrt{\\frac{D^2+E^2}{4}-F}$$", example: "\\(x^2+y^2-6x+8y-11=0\\) &rarr; \\((3,-4),\\; r=6\\)" },
+      { part: "A", badge: "Part A • LC 3", prompt: "Circle Graph Classification by r²", formula: "$$r^2>0:\\text{ Real},\\; r^2=0:\\text{ Point},\\; r^2<0:\\text{ None}$$", example: "\\((x-2)^2+(y+1)^2=0\\) is a single point at \\((2,-1)\\)." },
+      { part: "B", badge: "Part B • LC 7", prompt: "Discriminant Test for Line–Circle Systems", formula: "$$\\Delta = b^2 - 4ac \\implies 2\\;(\\Delta>0),\\; 1\\;(\\Delta=0),\\; 0\\;(\\Delta<0)$$", example: "\\(y=5\\) meets \\(x^2+y^2=25\\) at \\((0,5)\\): \\(\\Delta=0\\) (tangent)." },
+      { part: "B", badge: "Part B • LC 7", prompt: "Max Intersections: Circle & Parabola", formula: "$$\\text{Up to } 4 \\text{ real solutions}$$", example: "Substituting \\(y=ax^2\\) yields a quadratic in \\(x^2\\)." },
+      { part: "C", badge: "Part C • LC 10c", prompt: "Arc Length Formula (Degrees & Radians)", formula: "$$s = \\frac{\\theta}{360^\\circ}\\cdot 2\\pi r = r\\theta_{\\text{rad}}$$", example: "\\(r=35\\text{ cm},\\; \\theta=120^\\circ \\implies s \\approx 73.33\\text{ cm}\\)." },
+      { part: "C", badge: "Part C • LC 10b", prompt: "Inscribed Angle Theorem", formula: "$$m\\angle_{\\text{inscribed}} = \\frac{1}{2}\\,m\\widehat{AC}$$", example: "If arc \\(\\widehat{AC}=136^\\circ\\), then \\(m\\angle ABC = 68^\\circ\\)." },
+      { part: "C", badge: "Part C • LC 10d", prompt: "Angle Formed by Two Intersecting Chords", formula: "$$m\\angle = \\frac{1}{2}(m\\widehat{AB} + m\\widehat{CD})$$", example: "Intercepted arcs \\(80^\\circ\\) and \\(40^\\circ\\) &rarr; \\(m\\angle = 60^\\circ\\)." },
+      { part: "C", badge: "Part C • LC 10e", prompt: "Angle Outside Circle (Secants/Tangents)", formula: "$$m\\angle = \\frac{1}{2}(\\text{far arc} - \\text{near arc})$$", example: "Arcs \\(150^\\circ\\) and \\(54^\\circ\\) &rarr; \\(m\\angle P = 48^\\circ\\)." },
+      { part: "C", badge: "Part C • LC 11a-c", prompt: "Power of a Point (Segment Lengths)", formula: "$$ab=cd \\quad|\\quad PA\\cdot PB = PC\\cdot PD \\quad|\\quad PT^2 = PA\\cdot PB$$", example: "\\(PT=10,\\; PB=5 \\implies 100 = 5\\cdot PA \\implies PA = 20\\)." },
+      { part: "D", badge: "Part D • LC 13", prompt: "Area of a Circle Sector", formula: "$$A_{\\text{sector}} = \\frac{\\theta}{360^\\circ}\\pi r^2 = \\frac{1}{2}r^2\\theta_{\\text{rad}}$$", example: "\\(r=12,\\; \\theta=90^\\circ \\implies A = 36\\pi \\approx 113.10\\)." },
+      { part: "D", badge: "Part D • LC 14", prompt: "Area of a Minor Segment", formula: "$$A_{\\text{seg}} = A_{\\text{sector}} - \\frac{1}{2}r^2\\sin\\theta$$", example: "\\(r=10,\\; \\theta=90^\\circ \\implies 25\\pi - 50 \\approx 28.5\\text{ m}^2\\)." },
+      { part: "E", badge: "Part E • LC 15", prompt: "Law of Sines & SSA Ambiguous Check", formula: "$$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C},\\quad h=b\\sin A$$", example: "If \\(h < a < b\\), 2 valid triangles exist." },
+      { part: "E", badge: "Part E • LC 16", prompt: "Law of Cosines (SAS & SSS)", formula: "$$c^2 = a^2 + b^2 - 2ab\\cos C$$", example: "\\(x=5, y=7, Z=60^\\circ \\implies z = \\sqrt{39} \\approx 6.24\\)." },
+      { part: "E", badge: "Part E • LC 18", prompt: "Rotations About the Origin", formula: "$$90^\\circ\\text{CCW}:(-y,x),\\; 180^\\circ:(-x,-y),\\; 270^\\circ\\text{CCW}:(y,-x)$$", example: "\\(M(4,-3)\\) rotated \\(90^\\circ\\) CCW &rarr; \\(M'(3,4)\\)." }
+    ];
+
+    const QUIZ_DATA = [
+      { q: "1. [LC 1] What is the standard equation of a circle centered at \\((-2, 5)\\) with radius \\(7\\)?", opts: ["\\((x-2)^2+(y+5)^2=49\\)", "\\((x+2)^2+(y-5)^2=49\\)", "\\((x+2)^2+(y-5)^2=7\\)", "\\((x-2)^2+(y-5)^2=49\\)"], ans: 1, exp: "Plug \\(h=-2,\\; k=5,\\; r=7\\) into \\((x-h)^2+(y-k)^2=r^2\\) to get \\((x+2)^2+(y-5)^2=49\\)." },
+      { q: "2. [LC 2–3] Find the center and radius of \\(x^2 + y^2 + 8x - 6y - 11 = 0\\).", opts: ["\\((-4,3),\\; r=6\\)", "\\((4,-3),\\; r=6\\)", "\\((-4,3),\\; r=\\sqrt{14}\\)", "\\((8,-6),\\; r=11\\)"], ans: 0, exp: "\\((x+4)^2+(y-3)^2 = 11+16+9 = 36\\), so center \\((-4,3)\\) and \\(r=6\\)." },
+      { q: "3. [LC 3] Classify the graph of \\(x^2 + y^2 - 4x + 2y + 5 = 0\\).", opts: ["Circle of radius 5", "Single point at \\((2,-1)\\)", "No real graph", "Circle of radius \\(\\sqrt{5}\\)"], ans: 1, exp: "\\((x-2)^2+(y+1)^2 = -5+4+1 = 0\\), so it is a degenerate point circle at \\((2,-1)\\)." },
+      { q: "4. [LC 5] General equation of the circle through \\((0,0), (6,0), (0,-8)\\):", opts: ["\\(x^2+y^2-6x+8y=0\\)", "\\(x^2+y^2+6x-8y=0\\)", "\\(x^2+y^2-6x-8y=0\\)", "\\(x^2+y^2-3x+4y=25\\)"], ans: 0, exp: "From \\((0,0)\\), \\(F=0\\); from \\((6,0)\\), \\(D=-6\\); from \\((0,-8)\\), \\(E=8\\)." },
+      { q: "5. [LC 6–7] Solve \\(x^2 + y^2 = 20\\) and \\(y = x - 2\\).", opts: ["\\((4,2)\\) only", "\\((4,2)\\) and \\((-2,-4)\\)", "\\((-4,2)\\) and \\((2,-4)\\)", "No real solutions"], ans: 1, exp: "Substitute: \\(2x^2-4x-16=0 \\implies (x-4)(x+2)=0\\), giving \\((4,2)\\) and \\((-2,-4)\\)." },
+      { q: "6. [LC 7] How many times does \\(y = 5\\) intersect \\(x^2 + y^2 = 25\\)?", opts: ["0 times", "1 time (tangent)", "2 times (secant)", "3 times"], ans: 1, exp: "\\(x^2 = 0 \\implies \\Delta = 0\\), so it is tangent at \\((0,5)\\)." },
+      { q: "7. [LC 10c] A jeepney tire has radius \\(35\\text{ cm}\\). Arc length for \\(120^\\circ\\) (\\(\\pi \\approx 22/7\\)):", opts: ["\\(36.67\\text{ cm}\\)", "\\(73.33\\text{ cm}\\)", "\\(110\\text{ cm}\\)", "\\(220\\text{ cm}\\)"], ans: 1, exp: "\\(s = \\tfrac{120}{360}\\cdot 2\\cdot \\tfrac{22}{7}\\cdot 35 = \\tfrac{220}{3} \\approx 73.33\\text{ cm}\\)." },
+      { q: "8. [LC 10b] Inscribed angle \\(\\angle ABC\\) intercepts arc \\(136^\\circ\\). Find \\(m\\angle ABC\\).", opts: ["\\(272^\\circ\\)", "\\(136^\\circ\\)", "\\(68^\\circ\\)", "\\(44^\\circ\\)"], ans: 2, exp: "Inscribed angle is half the intercepted arc: \\(136^\\circ / 2 = 68^\\circ\\)." },
+      { q: "9. [LC 10e] Two secants from \\(P\\) intercept arcs \\(150^\\circ\\) and \\(54^\\circ\\). Find \\(m\\angle P\\).", opts: ["\\(102^\\circ\\)", "\\(96^\\circ\\)", "\\(48^\\circ\\)", "\\(24^\\circ\\)"], ans: 2, exp: "\\(m\\angle P = \\tfrac{1}{2}(150^\\circ - 54^\\circ) = 48^\\circ\\)." },
+      { q: "10. [LC 11a] Chords intersect at \\(E\\). \\(AE=4, EB=9, CE=6\\). Find \\(ED\\).", opts: ["5", "6", "7.5", "12"], ans: 1, exp: "\\(4(9) = 6\\cdot ED \\implies 36 = 6\\cdot ED \\implies ED = 6\\)." },
+      { q: "11. [LC 11c] Tangent \\(PT=10\\), external secant \\(PB=5\\). Find whole secant \\(PA\\).", opts: ["15", "20", "25", "50"], ans: 1, exp: "\\(PT^2 = PA\\cdot PB \\implies 100 = 5\\cdot PA \\implies PA = 20\\)." },
+      { q: "12. [LC 14] Minor segment area for \\(r=10\\text{ m},\\; \\theta=90^\\circ\\) (nearest tenth):", opts: ["\\(28.5\\text{ m}^2\\)", "\\(50.0\\text{ m}^2\\)", "\\(78.5\\text{ m}^2\\)", "\\(128.5\\text{ m}^2\\)"], ans: 0, exp: "\\(25\\pi - 50 \\approx 78.54 - 50 = 28.5\\text{ m}^2\\)." },
+      { q: "13. [LC 15] In \\(\\triangle ABC\\), \\(A=30^\\circ, b=12, a=8\\). How many triangles exist?", opts: ["0 triangles", "1 triangle", "2 triangles", "Infinite"], ans: 2, exp: "\\(h = 12\\sin 30^\\circ = 6\\). Since \\(6 < 8 < 12\\), 2 triangles exist." },
+      { q: "14. [LC 16] In \\(\\triangle XYZ\\), \\(x=5, y=7, Z=60^\\circ\\). Find side \\(z\\).", opts: ["\\(\\sqrt{39}\\)", "\\(\\sqrt{74}\\)", "\\(\\sqrt{109}\\)", "6"], ans: 0, exp: "\\(z^2 = 25 + 49 - 2(5)(7)(0.5) = 39 \\implies z = \\sqrt{39}\\)." },
+      { q: "15. [LC 17–18] Rotate \\(M(4,-3)\\) by \\(90^\\circ\\) CCW about the origin.", opts: ["\\((-3,4)\\)", "\\((3,4)\\)", "\\((-4,3)\\)", "\\((3,-4)\\)"], ans: 1, exp: "Rule \\((x,y) \\mapsto (-y,x)\\): \\((4,-3) \\mapsto (3,4)\\)." }
+    ];
+
+    // ======================================================
+    // STATE & LOCAL STORAGE (try/catch safe)
+    // ======================================================
+    let state = {
+      view: "matrix",
+      part: "A",
+      lcDone: {},
+      fcIndex: 0,
+      fcFlipped: false,
+      fcDeck: [...FLASHCARDS],
+      quizAnswers: {}
+    };
+
+    try {
+      const saved = localStorage.getItem("g10_math_t3_v2_lc");
+      if (saved) state.lcDone = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveLC() {
+      try { localStorage.setItem("g10_math_t3_v2_lc", JSON.stringify(state.lcDone)); } catch (e) {}
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    // ======================================================
+    // NAVIGATION & VIEW SWITCHING
+    // ======================================================
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("view-" + viewName).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      if (viewName === "reader") renderPart(state.part);
+      if (viewName === "labs") { updateCircleLab(); updateInterLab(); updateSectorLab(); updateSSALab(); updateTransformLab(); }
+      if (viewName === "flashcards") renderFlashcard();
+      if (viewName === "quiz") renderQuiz();
+      renderMath(document.getElementById("view-" + viewName));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPart(part) {
+      state.part = part;
+      const container = document.getElementById("reader-content");
+      container.innerHTML = PART_CONTENT[part] || PART_CONTENT.A;
+      document.querySelectorAll(".part-pill").forEach(p => {
+        const active = p.dataset.part === part;
+        p.classList.toggle("bg-[#4d7c0f]", active);
+        p.classList.toggle("text-white", active);
+        p.classList.toggle("border-[#4d7c0f]", active);
+        p.classList.toggle("bg-white", !active);
+        p.classList.toggle("text-[#365314]", !active);
+      });
+      document.querySelectorAll(".sidebar-item").forEach(s => {
+        s.classList.toggle("active", s.dataset.part === part);
+      });
+      renderMath(container);
+    }
+
+    function renderLCChecklist(filter = "") {
+      const box = document.getElementById("lc-checklist-sidebar");
+      const q = filter.trim().toLowerCase();
+      const filtered = LC_LIST.filter(item =>
+        !q || item.id.toLowerCase().includes(q) || item.text.toLowerCase().includes(q) || ("part " + item.part.toLowerCase()).includes(q)
+      );
+      box.innerHTML = filtered.map(item => `
+        <label class="flex items-start gap-2 p-1 rounded hover:bg-lime-50 cursor-pointer">
+          <input type="checkbox" data-lc="${item.id}" ${state.lcDone[item.id] ? "checked" : ""} class="mt-0.5 accent-[#4d7c0f]" />
+          <span class="${state.lcDone[item.id] ? "line-through text-slate-400" : "text-slate-700"}"><strong>${item.id}:</strong> ${item.text}</span>
+        </label>
+      `).join("") || `<div class="text-slate-400 p-2">No matching competencies.</div>`;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = LC_LIST.filter(x => state.lcDone[x.id]).length;
+      const pct = Math.round((done / LC_LIST.length) * 100);
+      document.getElementById("top-progress-bar").style.width = pct + "%";
+      document.getElementById("top-progress-text").textContent = `${done}/${LC_LIST.length}`;
+      document.getElementById("mobile-progress-badge").textContent = `${done}/${LC_LIST.length}`;
+    }
+
+    // ======================================================
+    // INTERACTIVE LABS (SVG + LIVE MATH)
+    // ======================================================
+    function drawAxesSVG(svg, min, max) {
+      let grid = "";
+      for (let i = Math.ceil(min); i <= Math.floor(max); i++) {
+        grid += `<line x1="${i}" y1="${min}" x2="${i}" y2="${max}" stroke="#e2e8f0" stroke-width="0.06"/>`;
+        grid += `<line x1="${min}" y1="${i}" x2="${max}" y2="${i}" stroke="#e2e8f0" stroke-width="0.06"/>`;
+      }
+      grid += `<line x1="${min}" y1="0" x2="${max}" y2="0" stroke="#64748b" stroke-width="0.12"/>`;
+      grid += `<line x1="0" y1="${min}" x2="0" y2="${max}" stroke="#64748b" stroke-width="0.12"/>`;
+      return grid;
+    }
+
+    function updateCircleLab() {
+      const h = parseFloat(document.getElementById("inp-h").value);
+      const k = parseFloat(document.getElementById("inp-k").value);
+      const r = parseFloat(document.getElementById("inp-r").value);
+      document.getElementById("lbl-h").textContent = h;
+      document.getElementById("lbl-k").textContent = k;
+      document.getElementById("lbl-r").textContent = r;
+
+      const xTerm = h === 0 ? "x^2" : (h > 0 ? `(x - ${h})^2` : `(x + ${Math.abs(h)})^2`);
+      const yTerm = k === 0 ? "y^2" : (k > 0 ? `(y - ${k})^2` : `(y + ${Math.abs(k)})^2`);
+      const D = -2 * h, E = -2 * k, F = h * h + k * k - r * r;
+      const dStr = D === 0 ? "" : (D > 0 ? ` + ${D}x` : ` - ${Math.abs(D)}x`);
+      const eStr = E === 0 ? "" : (E > 0 ? ` + ${E}y` : ` - ${Math.abs(E)}y`);
+      const fStr = F === 0 ? "" : (F > 0 ? ` + ${F}` : ` - ${Math.abs(F)}`);
+
+      const out = document.getElementById("circle-eq-out");
+      out.innerHTML = `<div><strong>Standard:</strong> \\(${xTerm} + ${yTerm} = ${r * r}\\)</div><div><strong>General:</strong> \\(x^2 + y^2${dStr}${eStr}${fStr} = 0\\)</div>`;
+      renderMath(out);
+
+      const svg = document.getElementById("svg-circle-lab");
+      svg.innerHTML = `
+        ${drawAxesSVG(svg, -8, 8)}
+        <circle cx="${h}" cy="${-k}" r="${r}" fill="#ecfccb" fill-opacity="0.55" stroke="#4d7c0f" stroke-width="0.22"/>
+        <line x1="${h}" y1="${-k}" x2="${h + r}" y2="${-k}" stroke="#b45309" stroke-width="0.16" stroke-dasharray="0.3,0.2"/>
+        <circle cx="${h}" cy="${-k}" r="0.28" fill="#365314"/>
+      `;
+    }
+
+    function updateInterLab() {
+      const r = parseFloat(document.getElementById("inp-ir").value);
+      const m = parseFloat(document.getElementById("inp-im").value);
+      const b = parseFloat(document.getElementById("inp-ib").value);
+      document.getElementById("lbl-ir").textContent = r;
+      document.getElementById("lbl-im").textContent = m;
+      document.getElementById("lbl-ib").textContent = b;
+
+      const A = 1 + m * m, B = 2 * m * b, C = b * b - r * r;
+      const delta = B * B - 4 * A * C;
+      const out = document.getElementById("inter-out");
+      let status = "", cls = "", ptsSvg = "";
+
+      if (delta > 0.05) {
+        const x1 = (-B - Math.sqrt(delta)) / (2 * A), y1 = m * x1 + b;
+        const x2 = (-B + Math.sqrt(delta)) / (2 * A), y2 = m * x2 + b;
+        status = `<strong>Secant (2 solutions):</strong> \\((${x1.toFixed(2)}, ${y1.toFixed(2)})\\) and \\((${x2.toFixed(2)}, ${y2.toFixed(2)})\\)`;
+        cls = "bg-[#f7fee7] border-lime-400 text-[#365314]";
+        ptsSvg = `<circle cx="${x1}" cy="${-y1}" r="0.32" fill="#b45309"/><circle cx="${x2}" cy="${-y2}" r="0.32" fill="#b45309"/>`;
+      } else if (Math.abs(delta) <= 0.05) {
+        const x = -B / (2 * A), y = m * x + b;
+        status = `<strong>Tangent (1 solution):</strong> \\((${x.toFixed(2)}, ${y.toFixed(2)})\\)`;
+        cls = "bg-[#fef3c7] border-amber-400 text-[#92400e]";
+        ptsSvg = `<circle cx="${x}" cy="${-y}" r="0.35" fill="#b45309"/>`;
+      } else {
+        status = `<strong>Exterior (0 real solutions):</strong> Line misses the circle.`;
+        cls = "bg-slate-100 border-slate-300 text-slate-700";
+      }
+      out.className = "rounded-lg p-3 text-xs sm:text-sm border " + cls;
+      out.innerHTML = `<div>\\(\\Delta = ${delta.toFixed(2)}\\) &mdash; ${status}</div>`;
+      renderMath(out);
+
+      const xL = -8, yL = m * xL + b, xR = 8, yR = m * xR + b;
+      const svg = document.getElementById("svg-inter-lab");
+      svg.innerHTML = `
+        ${drawAxesSVG(svg, -8, 8)}
+        <circle cx="0" cy="0" r="${r}" fill="#ecfccb" fill-opacity="0.5" stroke="#4d7c0f" stroke-width="0.22"/>
+        <line x1="${xL}" y1="${-yL}" x2="${xR}" y2="${-yR}" stroke="#b45309" stroke-width="0.2"/>
+        ${ptsSvg}
+      `;
+    }
+
+    function updateSectorLab() {
+      const r = parseFloat(document.getElementById("inp-sr").value);
+      const deg = parseFloat(document.getElementById("inp-st").value);
+      document.getElementById("lbl-sr").textContent = r;
+      document.getElementById("lbl-st").textContent = deg;
+
+      const rad = deg * Math.PI / 180;
+      const arc = r * rad;
+      const sector = 0.5 * r * r * rad;
+      const tri = 0.5 * r * r * Math.sin(rad);
+      const seg = sector - tri;
+
+      document.getElementById("sector-out").innerHTML = `
+        <div><strong>Arc \\(s\\):</strong> ${arc.toFixed(2)}</div>
+        <div><strong>Sector:</strong> ${sector.toFixed(2)}</div>
+        <div><strong>Triangle:</strong> ${tri.toFixed(2)}</div>
+        <div><strong>Segment:</strong> ${seg.toFixed(2)}</div>
+      `;
+      renderMath(document.getElementById("sector-out"));
+
+      const R = 90;
+      const a1 = -rad / 2, a2 = rad / 2;
+      const x1 = R * Math.cos(a1), y1 = R * Math.sin(a1);
+      const x2 = R * Math.cos(a2), y2 = R * Math.sin(a2);
+      const svg = document.getElementById("svg-sector-lab");
+      svg.innerHTML = `
+        <circle cx="0" cy="0" r="${R}" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+        <path d="M 0 0 L ${x1} ${y1} L ${x2} ${y2} Z" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/>
+        <path d="M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2} Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+        <circle cx="0" cy="0" r="3" fill="#365314"/>
+      `;
+    }
+
+    function updateSSALab() {
+      const A = parseFloat(document.getElementById("inp-ssaA").value);
+      const b = parseFloat(document.getElementById("inp-ssab").value);
+      const a = parseFloat(document.getElementById("inp-ssaa").value);
+      document.getElementById("lbl-ssaA").textContent = A;
+      document.getElementById("lbl-ssab").textContent = b;
+      document.getElementById("lbl-ssaa").textContent = a;
+
+      const h = b * Math.sin(A * Math.PI / 180);
+      const out = document.getElementById("ssa-out");
+      if (A >= 90) {
+        out.className = "rounded-lg p-3 text-xs sm:text-sm border " + (a > b ? "bg-[#f7fee7] border-lime-400 text-[#365314]" : "bg-slate-100 border-slate-300 text-slate-700");
+        out.innerHTML = a > b ? `Obtuse/Right \\(\\angle A\\): \\(a > b\\) &rarr; <strong>1 unique triangle</strong>.` : `Obtuse/Right \\(\\angle A\\): \\(a \\le b\\) &rarr; <strong>0 triangles</strong>.`;
+      } else if (a < h - 0.01) {
+        out.className = "rounded-lg p-3 text-xs sm:text-sm border bg-slate-100 border-slate-300 text-slate-700";
+        out.innerHTML = `\\(h = ${h.toFixed(2)}\\): \\(a < h\\) &rarr; <strong>0 triangles</strong> (too short).`;
+      } else if (Math.abs(a - h) <= 0.05) {
+        out.className = "rounded-lg p-3 text-xs sm:text-sm border bg-[#fef3c7] border-amber-400 text-[#92400e]";
+        out.innerHTML = `\\(h = ${h.toFixed(2)}\\): \\(a = h\\) &rarr; <strong>1 right triangle</strong>.`;
+      } else if (a < b) {
+        out.className = "rounded-lg p-3 text-xs sm:text-sm border bg-[#fef3c7] border-amber-400 text-[#92400e]";
+        out.innerHTML = `\\(h = ${h.toFixed(2)}\\): \\(h < a < b\\) &rarr; <strong>2 triangles (Ambiguous!)</strong>`;
+      } else {
+        out.className = "rounded-lg p-3 text-xs sm:text-sm border bg-[#f7fee7] border-lime-400 text-[#365314]";
+        out.innerHTML = `\\(h = ${h.toFixed(2)}\\): \\(a \\ge b\\) &rarr; <strong>1 unique triangle</strong>.`;
+      }
+      renderMath(out);
+    }
+
+    function updateTransformLab() {
+      const mode = document.getElementById("sel-transform").value;
+      const x = 3, y = 2;
+      const map = {
+        trans: [x - 4, y + 1],
+        refx: [x, -y],
+        refy: [-x, y],
+        refyx: [y, x],
+        rot90: [-y, x],
+        rot180: [-x, -y],
+        rot270: [y, -x]
+      };
+      const [xp, yp] = map[mode];
+      document.getElementById("transform-result").textContent = `P'(${xp}, ${yp})`;
+      const svg = document.getElementById("svg-transform-lab");
+      svg.innerHTML = `
+        ${drawAxesSVG(svg, -6, 6)}
+        ${mode === "refyx" ? `<line x1="-6" y1="6" x2="6" y2="-6" stroke="#94a3b8" stroke-width="0.1" stroke-dasharray="0.3,0.2"/>` : ""}
+        <line x1="${x}" y1="${-y}" x2="${xp}" y2="${-yp}" stroke="#94a3b8" stroke-width="0.1" stroke-dasharray="0.25,0.2"/>
+        <circle cx="${x}" cy="${-y}" r="0.32" fill="#4d7c0f"/>
+        <text x="${x + 0.4}" y="${-y - 0.3}" font-size="0.65" fill="#365314" font-weight="700">P(3,2)</text>
+        <circle cx="${xp}" cy="${-yp}" r="0.35" fill="#b45309"/>
+        <text x="${xp + 0.4}" y="${-yp - 0.3}" font-size="0.65" fill="#b45309" font-weight="700">P'(${xp},${yp})</text>
+      `;
+    }
+
+    // ======================================================
+    // FLASHCARDS
+    // ======================================================
+    function renderFlashcard() {
+      const card = state.fcDeck[state.fcIndex] || state.fcDeck[0];
+      document.getElementById("fc-badge").textContent = card.badge;
+      document.getElementById("fc-counter").textContent = `${state.fcIndex + 1} / ${state.fcDeck.length}`;
+      document.getElementById("fc-prompt").textContent = card.prompt;
+      document.getElementById("fc-formula").innerHTML = card.formula;
+      document.getElementById("fc-example").innerHTML = card.example;
+      document.getElementById("fc-back").classList.toggle("hidden", !state.fcFlipped);
+      document.getElementById("fc-hint").textContent = state.fcFlipped ? "Tap to hide" : "Tap / Space to flip";
+      renderMath(document.getElementById("fc-card"));
+    }
+
+    // ======================================================
+    // PRACTICE QUIZ
+    // ======================================================
+    function renderQuiz() {
+      const list = document.getElementById("quiz-list");
+      let correct = 0, answered = 0;
+      list.innerHTML = QUIZ_DATA.map((item, idx) => {
+        const chosen = state.quizAnswers[idx];
+        const isAns = chosen !== undefined;
+        if (isAns) { answered++; if (chosen === item.ans) correct++; }
+        return `
+          <div class="bg-white border border-slate-300 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="text-sm font-bold text-slate-900">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oi) => {
+                let cls = "border-slate-300 bg-white hover:bg-lime-50 text-slate-800";
+                if (isAns) {
+                  if (oi === item.ans) cls = "border-[#4d7c0f] bg-[#ecfccb] text-[#365314] font-bold";
+                  else if (oi === chosen) cls = "border-red-500 bg-red-50 text-red-800";
+                  else cls = "border-slate-200 bg-slate-50 text-slate-400";
+                }
+                return `<button type="button" data-q="${idx}" data-o="${oi}" ${isAns ? "disabled" : ""} class="quiz-opt text-left px-3 py-2 rounded-lg border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+              }).join("")}
+            </div>
+            ${isAns ? `<div class="text-xs sm:text-sm p-3 rounded-lg ${chosen === item.ans ? "bg-[#f7fee7] text-[#365314] border border-lime-300" : "bg-[#fef3c7] text-[#92400e] border border-amber-300"}"><strong>${chosen === item.ans ? "Correct!" : "Review:"}</strong> ${item.exp}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+      document.getElementById("quiz-score").textContent = `Score: ${correct} / ${answered}`;
+      renderMath(list);
+    }
+
+    // ======================================================
+    // EVENT LISTENERS
+    // ======================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+    document.querySelectorAll("[data-jump-part]").forEach(el => el.addEventListener("click", () => {
+      state.part = el.dataset.jumpPart;
+      switchView("reader");
+    }));
+    document.querySelectorAll(".part-pill, .sidebar-item").forEach(el => el.addEventListener("click", () => {
+      state.part = el.dataset.part;
+      switchView("reader");
+      document.getElementById("sidebar-panel").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.add("hidden");
+    }));
+
+    document.getElementById("sidebar-search").addEventListener("input", e => renderLCChecklist(e.target.value));
+    document.getElementById("lc-checklist-sidebar").addEventListener("change", e => {
+      if (e.target.dataset.lc) {
+        state.lcDone[e.target.dataset.lc] = e.target.checked;
+        saveLC();
+        renderLCChecklist(document.getElementById("sidebar-search").value);
+      }
+    });
+    document.getElementById("reset-lc-btn").addEventListener("click", () => {
+      state.lcDone = {};
+      saveLC();
+      renderLCChecklist(document.getElementById("sidebar-search").value);
+    });
+
+    // Mobile Sidebar
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("sidebar-panel").classList.add("open");
+      document.getElementById("sidebar-backdrop").classList.remove("hidden");
+    });
+    document.getElementById("close-sidebar-btn").addEventListener("click", () => {
+      document.getElementById("sidebar-panel").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.add("hidden");
+    });
+    document.getElementById("sidebar-backdrop").addEventListener("click", () => {
+      document.getElementById("sidebar-panel").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.add("hidden");
+    });
+
+    // Labs listeners
+    ["inp-h", "inp-k", "inp-r"].forEach(id => document.getElementById(id).addEventListener("input", updateCircleLab));
+    ["inp-ir", "inp-im", "inp-ib"].forEach(id => document.getElementById(id).addEventListener("input", updateInterLab));
+    ["inp-sr", "inp-st"].forEach(id => document.getElementById(id).addEventListener("input", updateSectorLab));
+    ["inp-ssaA", "inp-ssab", "inp-ssaa"].forEach(id => document.getElementById(id).addEventListener("input", updateSSALab));
+    document.getElementById("sel-transform").addEventListener("change", updateTransformLab);
+
+    // Flashcards listeners
+    document.getElementById("fc-card").addEventListener("click", () => { state.fcFlipped = !state.fcFlipped; renderFlashcard(); });
+    document.getElementById("fc-flip-btn").addEventListener("click", () => { state.fcFlipped = !state.fcFlipped; renderFlashcard(); });
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+      state.fcFlipped = false; renderFlashcard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+      state.fcFlipped = false; renderFlashcard();
+    });
+    document.getElementById("fc-filter").addEventListener("change", e => {
+      const val = e.target.value;
+      state.fcDeck = val === "ALL" ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.part === val);
+      state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
+    });
+    document.getElementById("fc-shuffle").addEventListener("click", () => {
+      state.fcDeck = [...state.fcDeck].sort(() => Math.random() - 0.5);
+      state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
+    });
+    document.getElementById("fc-card").addEventListener("keydown", e => {
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault(); state.fcFlipped = !state.fcFlipped; renderFlashcard();
+      }
+    });
+
+    // Quiz listeners
+    document.getElementById("quiz-list").addEventListener("click", e => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn || btn.disabled) return;
+      state.quizAnswers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+      renderQuiz();
+    });
+    document.getElementById("quiz-reset").addEventListener("click", () => {
+      state.quizAnswers = {}; renderQuiz();
+    });
+
+    // Init on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderLCChecklist();
+      renderMath(document.body);
+      setTimeout(() => renderMath(document.body), 400);
+    });
+  </script>
+</body>
+</html>
